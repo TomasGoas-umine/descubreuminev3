@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>descubre umine 2026 — catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#1d2a4e; --ink:#1d2a4e; --bg:#f1f3f7; --surface:#ffffff; --soft:#e9edf4;
+    --white:#ffffff; --lemon:#ffd322; --sky:#00b3e7; --kiwi:#86b722; --grape:#575ea0; --candy:#e03728; --indigo:#6b6aff;
+    --muted:#5f6c8a; --line:#e2e7f0; --font:'Montserrat',sans-serif; --hh:66px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;text-transform:lowercase}
+  .material-icons-round{font-family:'Material Icons Round';font-weight:normal;font-style:normal;line-height:1;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr}
+  ::selection{background:var(--lemon);color:var(--navy)}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#c7cfde;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+  img,video{display:block}.nolow{text-transform:none}a{color:inherit;text-decoration:none}
+  section[id],div[id]{scroll-margin-top:84px}
+
+  .demo{position:relative;z-index:20;background:var(--navy);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:7px 16px}
+  .demo b{color:var(--lemon)}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .hwrap{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 28px;height:var(--hh)}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-1px;color:var(--navy);display:inline-flex;align-items:flex-start;flex-shrink:0}
+  .logo .i{position:relative}.logo .i::after{content:"";position:absolute;top:.18em;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--lemon)}
+  .nav{display:flex;gap:22px;margin-left:8px}
+  .nav a{font-size:14px;color:var(--muted);font-weight:600;transition:.2s;white-space:nowrap}.nav a:hover{color:var(--navy)}
+  .hspace{flex:1}
+  .hsearchmini{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;width:260px;max-width:34vw}
+  .hsearchmini .material-icons-round{font-size:18px;color:var(--muted)}
+  .hsearchmini input{border:none;outline:none;background:transparent;font-family:var(--font);font-size:13.5px;color:var(--navy);width:100%;text-transform:lowercase}
+  .hbtn{background:var(--navy);color:#fff;border:none;border-radius:99px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--font);white-space:nowrap}
+
+  /* hero compacto */
+  .hero{position:relative;z-index:2;background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .bgroute{position:absolute;left:-6%;bottom:-15%;width:55%;height:130%;z-index:0;opacity:.45;pointer-events:none}
+  .hwin{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:44px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .kicker .ln{width:34px;height:4px;border-radius:99px;background:var(--lemon)}
+  h1.htitle{font-size:clamp(34px,4.4vw,60px);font-weight:900;line-height:.98;letter-spacing:-2px;color:var(--navy);max-width:14ch}
+  h1.htitle em{font-style:normal;color:var(--sky)}
+  .hsub{margin-top:16px;font-size:16px;color:var(--muted);max-width:46ch;line-height:1.55;font-weight:500}
+  .hseals{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+  .hseals .seal{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);padding:7px 12px;border-radius:99px;font-size:12px;color:var(--navy);font-weight:600}
+  .hseals .seal .material-icons-round{font-size:15px;color:var(--kiwi)}
+  .hmedia{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:var(--navy);box-shadow:0 34px 70px -38px rgba(29,42,78,.5)}
+  .hmedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hmedia .route{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .hmedia .live{position:absolute;top:13px;left:13px;z-index:3;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.92);color:var(--navy);font-size:11px;font-weight:800;padding:6px 11px;border-radius:99px}
+  .hmedia .live .dot{width:7px;height:7px;border-radius:50%;background:var(--candy);animation:rec 1.1s steps(2) infinite}
+
+  .sec{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:40px 28px 0}
+  .sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+  .sectitle{display:flex;align-items:center;gap:12px}.sectitle svg{flex-shrink:0}
+  .sechead h2{font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-1px;line-height:1;color:var(--navy)}
+  .sechead h2 b{color:var(--sky)}
+  .sechead p{font-size:13px;color:var(--muted);margin-top:7px;max-width:54ch;font-weight:500}
+  .secright{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600}
+
+  .rail{display:flex;gap:18px;overflow-x:auto;padding:6px 28px 26px;max-width:1320px;margin:0 auto;-webkit-overflow-scrolling:touch}
+  .ftile{position:relative;flex:0 0 360px;height:220px;border-radius:22px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--navy);box-shadow:0 20px 40px -28px rgba(29,42,78,.45)}
+  .ftile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s ease}.ftile:hover img{transform:scale(1.07)}
+  .ftile .ftvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .45s}
+  .ftile.playing .ftvid{opacity:1}.ftile.playing .fplay{opacity:0}
+  .ftile.recycled.playing .fplay{opacity:1}
+  .ftile .live .material-icons-round{opacity:.95}
+  .ftile .live{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:rgba(14,24,48,.62);backdrop-filter:blur(6px);color:#fff;font-size:10.5px;font-weight:700;padding:5px 10px;border-radius:99px}
+  .ftile .live .dot{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+  .ftile.playing .live .dot{background:var(--candy);box-shadow:0 0 7px var(--candy);animation:rec 1.1s steps(2) infinite}
+  .ftile .grad{position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(20,29,56,.92) 4%,rgba(20,29,56,.1) 52%,transparent)}
+  .ftile .route{position:absolute;top:0;left:0;width:120px;height:120px;z-index:2;pointer-events:none}
+  .ftile .stylechip{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--navy);background:var(--lemon);padding:5px 11px;border-radius:99px}
+  .ftile .stylechip.sky{background:var(--sky);color:#04121a}
+  .ftile .ftxt{position:absolute;left:18px;right:18px;bottom:16px;z-index:3}
+  .ftile .ftxt small{font-size:11px;color:#bfe9fb;font-weight:700}.ftile .ftxt h3{font-size:19px;font-weight:800;line-height:1.05;margin-top:3px;color:#fff}
+  .ftile .fplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.92);z-index:3;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;transition:.3s;opacity:.9}
+  .ftile:hover .fplay{transform:translate(-50%,-50%) scale(1);opacity:1;background:var(--lemon);border-color:var(--lemon)}
+  .ftile .fplay .material-icons-round{font-size:30px;color:#fff;margin-left:3px}.ftile:hover .fplay .material-icons-round{color:var(--navy)}
+
+  /* catálogo: sidebar + grid */
+  .catalog{position:relative;z-index:2}
+  .catwrap{max-width:1320px;margin:0 auto;padding:14px 28px 70px;display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:start}
+  .sidebar{position:sticky;top:calc(var(--hh) + 14px);background:var(--surface);border:1px solid var(--line);border-radius:20px;max-height:calc(100vh - var(--hh) - 28px);overflow:auto;box-shadow:0 14px 30px -24px rgba(29,42,78,.3)}
+  .sbtop{padding:18px 18px 12px}
+  .sbtitle{display:flex;align-items:center;gap:8px}
+  .sbtitle .material-icons-round{font-size:20px;color:var(--navy)}
+  .sbtitle h3{font-size:16px;font-weight:800;color:var(--navy)}
+  .sbtitle .badge{font-size:10px;font-weight:800;background:var(--navy);color:#fff;border-radius:99px;padding:2px 7px;line-height:1.4}
+  .sbtitle .clear{margin-left:auto;font-size:12px;font-weight:700;color:var(--sky);cursor:pointer}
+  .sbcount{font-size:13px;color:var(--muted);font-weight:500;margin-top:8px}.sbcount b{color:var(--navy);font-weight:800}
+  .sbchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .sbchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--navy);background:rgba(29,42,78,.06);border:1px solid rgba(29,42,78,.12);border-radius:99px;padding:4px 6px 4px 10px;cursor:pointer}
+  .sbchip .material-icons-round{font-size:14px}
+  .fsec{border-top:1px solid var(--line);padding:6px 18px 12px}
+  .fsec .fhead{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;padding:12px 0;font-family:var(--font)}
+  .fsec .fhead .material-icons-round.ic{font-size:18px;color:var(--kiwi)}
+  .fsec .fhead h4{font-size:11.5px;font-weight:800;color:var(--navy);letter-spacing:.4px}
+  .fsec .fhead .cnt{font-size:10px;font-weight:800;background:var(--navy);color:#fff;border-radius:99px;padding:1px 6px}
+  .fsec .fhead .chev{margin-left:auto;font-size:18px;color:#9aa6c0;transition:transform .2s}
+  .fsec.closed .chev{transform:rotate(-90deg)}.fsec.closed .frows{display:none}
+  .frows{display:flex;flex-direction:column;gap:3px;padding-bottom:4px}
+  .frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+  .cbx{width:18px;height:18px;border-radius:5px;border:2px solid #cdd6e6;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+  .cbx.on{background:var(--navy);border-color:var(--navy)}.cbx .material-icons-round{font-size:13px;color:#fff}
+  .flab{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+  .fdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .ftext{flex:1;font-size:13px;color:#3a4763;font-weight:600;line-height:1.2}
+  .fcount{font-size:12px;color:var(--muted);font-weight:700}
+  .fbar{flex-basis:100%;height:4px;border-radius:99px;background:#eef1f7;overflow:hidden;margin-left:28px}
+  .fbar span{display:block;height:100%;border-radius:99px}
+
+  .catbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .catbar h2{font-size:clamp(20px,2.4vw,26px);font-weight:900;letter-spacing:-.8px;color:var(--navy)}.catbar h2 b{color:var(--sky)}
+  .catbar p{font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}.catbar p b{color:var(--navy);font-weight:800}
+  .filtbtn{display:none;align-items:center;gap:7px;background:var(--navy);color:#fff;border:none;border-radius:12px;padding:11px 16px;font-weight:700;font-size:13.5px;font-family:var(--font);cursor:pointer}
+  .filtbtn .material-icons-round{font-size:17px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;box-shadow:0 14px 30px -22px rgba(29,42,78,.35)}
+  .card:hover{transform:translateY(-6px);border-color:var(--lemon);box-shadow:0 30px 56px -32px rgba(29,42,78,.45)}
+  .card:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .thumb{position:relative;height:172px;overflow:hidden;background:var(--navy)}
+  .thumb .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .cardvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;opacity:0;transition:opacity .45s}
+  .card.playing .cardvid{opacity:1}
+  .bthumb{position:absolute;inset:0;background:linear-gradient(135deg,#1d2a4e,#101a30);overflow:hidden;z-index:0}
+  .bthumb::before{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 82% -10%,var(--c),transparent 60%);opacity:.5}
+  .bthumb .broute{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .bthumb .bicon{position:absolute;right:6px;bottom:-6px;font-size:100px;color:rgba(255,255,255,.13);z-index:1}
+  .bthumb .bmk{position:absolute;left:14px;bottom:12px;z-index:2;font-weight:800;color:#fff;font-size:14px;opacity:.92;display:inline-flex;align-items:flex-start}
+  .bthumb .bmk .i{position:relative}.bthumb .bmk .i::after{content:"";position:absolute;top:.15em;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--lemon)}
+  .thumb .scan{position:absolute;inset:0;z-index:3;background:linear-gradient(0deg,rgba(20,29,56,.5) 0%,transparent 36%)}
+  .catpill{position:absolute;top:12px;left:12px;z-index:4;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--navy);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px)}
+  .catpill .material-icons-round{font-size:14px}
+  .newpill{position:absolute;top:12px;right:12px;z-index:4;font-size:10.5px;font-weight:800;color:var(--navy);background:var(--lemon);padding:5px 10px;border-radius:99px}
+  .mediapill{position:absolute;bottom:12px;left:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#fff;padding:5px 11px;border-radius:99px;background:rgba(14,24,48,.62);backdrop-filter:blur(6px)}
+  .mediapill .dot{width:7px;height:7px;border-radius:50%;background:var(--sky)}
+  .card.playing .mediapill .dot{background:var(--candy);box-shadow:0 0 8px var(--candy);animation:rec 1.1s steps(2) infinite}
+  @keyframes rec{50%{opacity:.3}}
+  .mediapill .material-icons-round{font-size:14px;color:var(--lemon)}
+  .playorb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.7);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;opacity:0;transition:.3s}
+  .card:hover .playorb{opacity:1}.card.playing .playorb{opacity:0}.playorb .material-icons-round{font-size:26px;color:#fff;margin-left:2px}
+  .cbody{padding:16px 16px 17px}
+  .cbody h3{font-size:16.5px;font-weight:800;line-height:1.15;letter-spacing:-.3px;text-transform:none;color:var(--navy)}
+  .cbody p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:6px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}
+  .cmeta{display:flex;align-items:center;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+  .cmeta .m{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+  .cmeta .m .material-icons-round{font-size:15px;color:var(--sky)}
+  .cmeta .price{margin-left:auto;text-align:right;line-height:1.05}
+  .cmeta .price b{font-size:15px;font-weight:900;color:var(--navy)}.cmeta .price i{display:block;font-style:normal;font-size:9.5px;color:var(--muted);font-weight:600}
+  .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
+  .empty .material-icons-round{font-size:40px;color:#c2ccde}.empty p{margin-top:10px;font-weight:600}
+
+  footer{position:relative;z-index:2;border-top:1px solid var(--line);background:var(--surface)}
+  .fwin{max-width:1320px;margin:0 auto;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .fwin .motto{font-size:14.5px;font-weight:800;color:var(--navy)}.fwin .motto span{color:var(--sky)}
+  .fwin .right{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+
+  /* drawer */
+  .scrim{position:fixed;inset:0;background:rgba(29,42,78,.42);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.35s;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:500px;background:var(--surface);z-index:50;transform:translateX(101%);transition:transform .46s cubic-bezier(.2,.85,.25,1);display:flex;flex-direction:column}
+  .drawer.on{transform:translateX(0)}
+  .dhero{position:relative;height:240px;flex-shrink:0;overflow:hidden;background:var(--navy)}
+  .dhero .dbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.dhero iframe.dbg{border:0}
+  .dhero .route{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .dhero .dgrad{position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,var(--surface) 2%,rgba(255,255,255,.1) 42%,transparent)}
+  .portrait{position:absolute;right:22px;top:42%;transform:translateY(-50%);width:140px;height:140px;border-radius:50%;object-fit:cover;z-index:3;border:4px solid var(--lemon);box-shadow:0 14px 30px -10px rgba(29,42,78,.45)}
+  .portrait.hide{display:none}
+  .dlogo{position:absolute;top:16px;right:22px;z-index:4;font-weight:800;font-size:18px;display:inline-flex;align-items:flex-start;color:#fff}
+  .dlogo .i{position:relative}.dlogo .i::after{content:"";position:absolute;top:.18em;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--lemon)}
+  .dclose{position:absolute;top:14px;left:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+  .dheroTxt{position:absolute;left:22px;bottom:16px;z-index:4;right:120px}
+  .dheroTxt small{font-size:11px;font-weight:700;color:var(--sky)}
+  .dheroTxt h2{font-size:22px;font-weight:900;line-height:1.06;letter-spacing:-.5px;margin-top:4px;text-transform:none;color:var(--navy)}
+  .dplay{position:absolute;top:calc(50% - 14px);left:50%;transform:translate(-50%,-50%);z-index:5;width:60px;height:60px;border-radius:50%;background:var(--lemon);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(255,211,34,.7);transition:.25s}
+  .dplay:hover{transform:translate(-50%,-50%) scale(1.07)}.dplay .material-icons-round{font-size:32px;color:var(--navy);margin-left:3px}.dplay.hide{display:none}
+  .dbody{flex:1;overflow-y:auto;padding:20px 24px 14px;display:flex;flex-direction:column;gap:20px}
+  .badges{display:flex;flex-wrap:wrap;gap:7px}
+  .bdg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:99px}
+  .bdg.sky{background:rgba(0,179,231,.12);color:#0a82a6}.bdg.kiwi{background:rgba(134,183,34,.16);color:#5e8a16}.bdg.lemon{background:rgba(255,211,34,.2);color:#8a6d00}
+  .dsect h4{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .dsect h4 .material-icons-round{font-size:16px;color:var(--sky)}
+  .dsect p{font-size:14px;color:#42506f;line-height:1.65;font-weight:500}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{background:var(--soft);border-radius:14px;padding:14px 8px;text-align:center}
+  .stat .ic{width:34px;height:34px;border-radius:50%;background:rgba(0,179,231,.16);display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .stat .ic .material-icons-round{font-size:18px;color:var(--sky)}
+  .stat b{display:block;font-size:14.5px;font-weight:900;margin-top:7px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted);font-weight:600}
+  .finePrint{font-size:11px;color:var(--muted);margin-top:-8px;font-weight:500}
+  .interbtn{display:flex;align-items:center;gap:11px;width:100%;background:rgba(0,179,231,.08);border:1px solid rgba(0,179,231,.3);border-radius:15px;padding:14px 16px;cursor:pointer;color:var(--navy);font-family:var(--font);text-align:left}
+  .interbtn .ic{width:42px;height:42px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .interbtn .ic .material-icons-round{color:#fff;font-size:22px}
+  .interbtn b{font-size:14px;font-weight:800;display:block;text-transform:none}.interbtn span{font-size:12px;color:var(--muted);font-weight:500}
+  .interbtn .material-icons-round.arr{margin-left:auto;color:var(--sky)}
+  .dfoot{flex-shrink:0;border-top:1px solid var(--line);padding:14px 24px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px}
+  .cta{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:15px;font-weight:800;font-size:14px;cursor:pointer;font-family:var(--font)}
+  .cta.y{background:var(--lemon);color:var(--navy)}.cta.o{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);color:var(--navy);padding:15px 17px;transition:.2s}
+  .cta.o:hover{border-color:var(--sky);color:var(--sky)}
+  .cta.o.disabled{color:#c2ccde;border-color:var(--line);cursor:not-allowed;pointer-events:none}
+  .cta .material-icons-round{font-size:18px}
+
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(20,29,56,.86);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:.3s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lbinner{position:relative;width:100%;max-width:1100px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
+  .lbinner iframe{width:100%;height:100%;border:0}
+  .lbclose{position:absolute;top:-46px;right:0;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:9px 16px;font-family:var(--font);font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .lbcap{position:absolute;top:-42px;left:0;font-size:13px;color:#c7d0e6;font-weight:600}
+
+  @media(max-width:980px){.hwin{grid-template-columns:1fr;gap:26px}.hmedia{order:2}.hcol{order:1}.hsearchmini{display:none}}
+  @media(max-width:900px){
+    .catwrap{grid-template-columns:1fr}
+    .sidebar{position:fixed;top:0;left:0;height:100%;max-height:none;width:86%;max-width:340px;border-radius:0;z-index:55;transform:translateX(-101%);transition:transform .35s}
+    .sidebar.on{transform:none}
+    .filtbtn{display:inline-flex}
+    .sbtitle .closem{margin-left:8px}
+  }
+  @media(max-width:640px){
+    .nav{display:none}.hwrap{padding:10px 18px}.hwin{padding:32px 18px}
+    .sec{padding-left:18px;padding-right:18px}.catwrap{padding:14px 18px 50px}.rail{padding-left:18px;padding-right:18px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .ftile{flex-basis:82vw;height:200px}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <div class="demo">vista previa del catálogo · contenido audiovisual <b>real</b> producido en estudio umine · maqueta de demostración</div>
+
+  <header>
+    <div class="hwrap">
+      <a class="logo" href="#">um<span class="i">i</span>ne</a>
+      <nav class="nav"><a href="#cursos">catálogo</a><a href="#nuevo">nuevo estándar</a><a onclick="cotizar()">contacto</a></nav>
+      <div class="hspace"></div>
+      <label class="hsearchmini"><span class="material-icons-round">search</span><input id="qh" placeholder="buscar curso…"/></label>
+      <button class="hbtn" onclick="cotizar()">contacto</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="bgroute" viewBox="0 0 600 500" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <path d="M-30 420 C 160 420 180 230 360 230 S 560 320 660 210" stroke="#86b722" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="360" cy="230" r="10" fill="#ffd322"/><circle cx="-30" cy="420" r="10" fill="#00b3e7"/>
+    </svg>
+    <div class="hwin">
+      <div class="hcol">
+        <div class="kicker"><span class="ln"></span>para empresas · imputable sence · catálogo 2026</div>
+        <h1 class="htitle">cursos que se <em>viven</em> antes de empezar</h1>
+        <p class="hsub">capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.</p>
+        <div class="hseals">
+          <span class="seal"><span class="material-icons-round">verified</span>organismo registrado sence</span>
+          <span class="seal"><span class="material-icons-round">movie</span>producido en estudio umine</span>
+        </div>
+      </div>
+      <div class="hcol">
+        <div class="hmedia">
+          <video src="videos/demo_reel.mp4" poster="videos/posters/demo_reel.jpg" autoplay muted loop playsinline></video>
+          <svg class="route" viewBox="0 0 480 300" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20 80 C 120 80 140 210 300 210 S 460 150 520 210" stroke="#ffd322" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-20 40 C 140 40 200 130 360 130" stroke="#00b3e7" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="300" cy="210" r="10" fill="#00b3e7"/><circle cx="360" cy="130" r="10" fill="#e03728"/>
+          </svg>
+          <span class="live"><span class="dot"></span>demo de contenidos umine</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec" id="nuevo">
+    <div class="sechead">
+      <div class="sectitle">
+        <svg width="36" height="22" viewBox="0 0 36 22" fill="none"><path d="M2 18 C 10 18 12 6 20 6 S 32 10 34 4" stroke="#ffd322" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="6" r="4.5" fill="#00b3e7"/></svg>
+        <div><h2>nuevo estándar <b>audiovisual</b></h2><p>ia hiperrealista, animación de autor y experiencias interactivas — contenido propio de umine.</p></div>
+      </div>
+      <span class="secright">desliza →</span>
+    </div>
+  </div>
+  <div class="rail" id="rail"></div>
+
+  <section class="catalog" id="cursos">
+    <div class="catwrap">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main>
+        <div class="catbar">
+          <div>
+            <h2>catálogo de formación <b>2026</b></h2>
+            <p><b id="cN">81</b> cursos encontrados</p>
+          </div>
+          <button class="filtbtn" onclick="toggleSidebar(true)"><span class="material-icons-round">tune</span>filtros</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </main>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fwin">
+      <div class="motto">desarrollamos la habilidad, <span>potenciamos el talento</span></div>
+      <div class="right"><span class="material-icons-round" style="font-size:16px;color:var(--kiwi)">verified</span>organismo técnico registrado sence · umine 2026</div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim" onclick="closeDrawer();toggleSidebar(false)"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="ficha de curso">
+    <div class="dhero" id="dhero">
+      <button class="dclose" onclick="closeDrawer()" aria-label="cerrar"><span class="material-icons-round">close</span></button>
+      <a class="dlogo" href="#">um<span class="i">i</span>ne</a>
+      <div class="dbg" id="dbrand"></div>
+      <img class="dbg" id="dimg" alt="" style="display:none" />
+      <video class="dbg" id="dvid" muted loop playsinline style="display:none"></video>
+      <svg class="route" viewBox="0 0 500 250" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M-20 90 C 120 90 150 210 300 210 S 460 150 540 210" stroke="#ffd322" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="210" r="8" fill="#00b3e7"/></svg>
+      <div class="dgrad"></div>
+      <img class="portrait" id="dportrait" alt="" />
+      <button class="dplay hide" id="dplay" onclick="drawerPlay()" aria-label="reproducir"><span class="material-icons-round">play_arrow</span></button>
+      <div class="dheroTxt"><small id="dKick"></small><h2 id="dTitle"></h2></div>
+    </div>
+    <div class="dbody thin" id="dbody"></div>
+    <div class="dfoot">
+      <a class="cta y" id="ctaMail"><span class="material-icons-round">send</span>cotizar este curso</a>
+      <a class="cta o" id="ctaPdf" href="#" target="_blank" rel="noopener noreferrer" title="ver ficha pdf" aria-label="ver ficha pdf"><span class="material-icons-round">description</span></a>
+    </div>
+  </aside>
+
+  <div class="lb" id="lb"><div class="lbinner" id="lbinner"><span class="lbcap" id="lbcap"></span><button class="lbclose" onclick="closeLB()"><span class="material-icons-round" style="font-size:16px">close</span>cerrar</button></div></div>
+
+<script>
+const CATS = {
+  normativos:{label:'cursos normativos',short:'normativos',icon:'verified_user',color:'#575ea0'},
+  informatica:{label:'informática y software',short:'informática',icon:'memory',color:'#00b3e7'},
+  transversales:{label:'competencias transversales',short:'transversales',icon:'groups',color:'#6b6aff'},
+  ventas:{label:'ventas y servicios',short:'ventas',icon:'storefront',color:'#e03728'},
+  salud:{label:'salud y prevención',short:'salud',icon:'health_and_safety',color:'#86b722'},
+  idiomas:{label:'academia de idiomas',short:'idiomas',icon:'translate',color:'#4ca9a0'},
+  tecnicas:{label:'competencias técnicas específicas',short:'técnicas',icon:'precision_manufacturing',color:'#2560a5'},
+  emprendimiento:{label:'emprendimiento y desarrollo personal',short:'emprendimiento',icon:'rocket_launch',color:'#f39d45'},
+  marketing:{label:'marketing digital',short:'marketing',icon:'campaign',color:'#e03728'},
+  tablet:{label:'cursos con tablet',short:'con tablet',icon:'tablet_mac',color:'#575ea0'},
+};
+const MEDIA = {
+  1238084235:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', drive:'13vo_h2dj9JawVrj4Yosbnx6aOCk1SXv1', style:'ia hiperrealista'},
+  __podcast:{native:'videos/ia_podcast.mp4', poster:'videos/posters/ia_podcast.jpg', drive:'1FpVvArE7hr46WN4iOT-qWsCEDWUQNn5J', style:'ia hiperrealista · podcast', linkTo:1238084235, title:'IA en acción — entrevista podcast'},
+  1238084577:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', style:'ia hiperrealista'},
+  1238043891:{native:'videos/intro_comunicacion.mp4', poster:'videos/posters/intro_comunicacion.jpg', style:'realización umine'},
+  1238060887:{native:'videos/intro_excel.mp4', poster:'videos/posters/intro_excel.jpg', style:'realización umine'},
+  1238087803:{native:'videos/superpoderes.mp4', poster:'videos/posters/superpoderes.jpg', drive:'1LuzCYAnUjwXD_iwNsPsfiEmMSfUbZILZ', style:'ia animada · superpoderes'},
+  1238087083:{native:'videos/pixar.mp4', poster:'videos/posters/pixar.jpg', drive:'1Wck1GclA30ebDyKFDruO_P2745-78sZ6', style:'ia animada · estilo pixar'},
+  1238086192:{native:'videos/stopmotion.mp4', poster:'videos/posters/stopmotion.jpg', drive:'15vh37FRLS7qtF4QGQBqBCELO3gg9_vci', style:'ia animada · stop-motion'},
+  1238066146:{scorm:'https://360.articulate.com/review/content/d81e0208-0d95-44b2-857f-bad49cdeebd4/review', style:'demo interactivo'},
+  __teaser:{native:'videos/teaser.mp4', poster:'videos/posters/teaser.jpg', style:'teaser umine', linkTo:1238042809, title:'IA e innovación — teaser umine'},
+};
+const EXPLORA360='https://360.articulate.com/review/content/1f02b77a-b1da-4c14-baae-650ba63ed18d/review';
+const driveThumb=(id,w=800)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+const driveEmbed=id=>`https://drive.google.com/file/d/${id}/preview`;
+
+const DUR=[{id:'0-50',label:'0 – 50 horas',f:h=>h<=50},{id:'51-100',label:'51 – 100 horas',f:h=>h>=51&&h<=100},{id:'101-150',label:'101 – 150 horas',f:h=>h>=101&&h<=150},{id:'150+',label:'más de 150 horas',f:h=>h>150}];
+const NIV=[{id:'básico',label:'básico'},{id:'intermedio',label:'intermedio'},{id:'avanzado',label:'avanzado'}];
+
+const CURSOS = [{"codigo": 1238066146, "title": "Ley Karin para líderes", "categoria": "normativos", "horas": 60, "nivel": "intermedio", "imputable": 330000, "nuevo": false, "description": "Desde la identificación de comportamientos hasta la implementación de protocolos efectivos.", "pdf": "fichas/ley-karin-para-lideres.pdf"}, {"codigo": 1238060887, "title": "Excel Avanzado", "categoria": "informatica", "horas": 145, "nivel": "avanzado", "imputable": 812000, "nuevo": false, "description": "Manejo en un nivel avanzado de Microsoft Excel.", "pdf": "fichas/excel-avanzado.pdf"}, {"codigo": 1238084235, "title": "Inteligencia Artificial en acción", "categoria": "informatica", "horas": 160, "nivel": "intermedio", "imputable": 880000, "nuevo": true, "description": "Usos prácticos para potenciar tu trabajo con IA generativa.", "pdf": "fichas/inteligencia-artificial-en-accion.pdf"}, {"codigo": 1238043891, "title": "Comunicación laboral efectiva", "categoria": "transversales", "horas": 100, "nivel": "intermedio", "imputable": 560000, "nuevo": false, "description": "Indispensable en los negocios o en cualquier ámbito.", "pdf": "fichas/comunicacion-laboral-efectiva.pdf"}, {"codigo": 1238086192, "title": "Feedback en el día a día", "categoria": "transversales", "horas": 114, "nivel": "intermedio", "imputable": 627000, "nuevo": true, "description": "Fortalece la comunicación y el trabajo en equipo con feedback efectivo.", "pdf": "fichas/feedback-en-el-dia-a-dia.pdf"}, {"codigo": 1238087083, "title": "Con actitud de excelencia: calidad que deja huella", "categoria": "transversales", "horas": 122, "nivel": "intermedio", "imputable": 671000, "nuevo": true, "description": "Eleva tu desempeño con una actitud de excelencia.", "pdf": "fichas/con-actitud-de-excelencia-calidad-que-deja-huella.pdf"}, {"codigo": 1238084577, "title": "Inteligencia Artificial en acción + Tablet", "categoria": "tablet", "horas": 174, "nivel": "intermedio", "imputable": 957000, "nuevo": true, "description": "Potencia tu trabajo con IA generativa. Incluye tablet.", "pdf": "fichas/inteligencia-artificial-en-accion-tablet.pdf"}, {"codigo": 1238087803, "title": "8 superpoderes del bienestar financiero + Tablet", "categoria": "tablet", "horas": 162, "nivel": "intermedio", "imputable": 891000, "nuevo": true, "description": "Elimina el estrés financiero y conviértelo en libertad, claridad y propósito. Incluye tablet.", "pdf": "fichas/8-superpoderes-del-bienestar-financiero-tablet.pdf"}, {"codigo": 1238044804, "title": "Conciliación entre trabajo y vida personal", "categoria": "normativos", "horas": 125, "nivel": "intermedio", "imputable": 700000, "nuevo": false, "description": "Herramientas y consejos necesarios para equilibrar ambas facetas.", "pdf": "fichas/conciliacion-entre-trabajo-y-vida-personal.pdf"}, {"codigo": 1238077244, "title": "Prevención de riesgos laborales", "categoria": "normativos", "horas": 100, "nivel": "intermedio", "imputable": 550000, "nuevo": false, "description": "Previene accidentes laborales con acciones seguras.", "pdf": "fichas/prevencion-de-riesgos-laborales.pdf"}, {"codigo": 1238031731, "title": "Protección para Trabajadores de la Salud (Norma 28)", "categoria": "normativos", "horas": 46, "nivel": "básico", "imputable": 257600, "nuevo": false, "description": "Permite abordar situaciones de agresión en el contexto de una atención de salud.", "pdf": "fichas/proteccion-para-trabajadores-de-la-salud-norma-28.pdf"}, {"codigo": 1238052580, "title": "Prevención de riesgos en Retail", "categoria": "normativos", "horas": 94, "nivel": "intermedio", "imputable": 526400, "nuevo": false, "description": "Habilidades necesarias para mantener un entorno laboral seguro y saludable.", "pdf": "fichas/prevencion-de-riesgos-en-retail.pdf"}, {"codigo": 1238033067, "title": "Manejo de Extintores", "categoria": "normativos", "horas": 65, "nivel": "intermedio", "imputable": 364000, "nuevo": false, "description": "Fundamentales sobre la normativa legal vigente en cuanto al manejo y uso de extintores.", "pdf": "fichas/manejo-de-extintores.pdf"}, {"codigo": 1238058608, "title": "Regulación y legislación laboral", "categoria": "normativos", "horas": 120, "nivel": "intermedio", "imputable": 672000, "nuevo": false, "description": "Herramientas efectivas y aplicables para el cumplimiento legal y promover un entorno laboral justo y productivo.", "pdf": "fichas/regulacion-y-legislacion-laboral.pdf"}, {"codigo": 1238054590, "title": "Prevención del delito", "categoria": "normativos", "horas": 93, "nivel": "intermedio", "imputable": 520800, "nuevo": false, "description": "Herramientas necesarias para asegurar un entorno corporativo ético y legal.", "pdf": "fichas/prevencion-del-delito.pdf"}, {"codigo": 1238054583, "title": "Inclusión laboral de personas con discapacidad", "categoria": "normativos", "horas": 115, "nivel": "intermedio", "imputable": 644000, "nuevo": false, "description": "Herramientas esenciales para liderar el cambio hacia la inclusión laboral.", "pdf": "fichas/inclusion-laboral-de-personas-con-discapacidad.pdf"}, {"codigo": 1238086452, "title": "Ley Karin para colaboradores", "categoria": "normativos", "horas": 115, "nivel": "intermedio", "imputable": 632500, "nuevo": true, "description": "Promueve entornos laborales seguros y libres de acoso.", "pdf": "fichas/ley-karin-para-colaboradores.pdf"}, {"codigo": 1238058441, "title": "Excel Intermedio", "categoria": "informatica", "horas": 142, "nivel": "intermedio", "imputable": 795200, "nuevo": false, "description": "En este nivel aprenderás a usar funciones en las hojas de trabajo y podrás crear gráficos.", "pdf": "fichas/excel-intermedio.pdf"}, {"codigo": 1238041287, "title": "Introducción al Power BI", "categoria": "informatica", "horas": 115, "nivel": "intermedio", "imputable": 644000, "nuevo": false, "description": "Herramientas para iniciarte en el programa Power BI.", "pdf": "fichas/introduccion-al-power-bi.pdf"}, {"codigo": 1238057720, "title": "Excel Básico", "categoria": "informatica", "horas": 140, "nivel": "básico", "imputable": 784000, "nuevo": false, "description": "Domina Excel básico: desde su interfaz hasta las fórmulas esenciales.", "pdf": "fichas/excel-basico.pdf"}, {"codigo": 1238041924, "title": "Power BI Intermedio", "categoria": "informatica", "horas": 125, "nivel": "intermedio", "imputable": 700000, "nuevo": false, "description": "Con el curso Power BI en nivel intermedio es posible obtener conocimientos más avanzados.", "pdf": "fichas/power-bi-intermedio.pdf"}, {"codigo": 1238042913, "title": "Microsoft 365", "categoria": "informatica", "horas": 105, "nivel": "intermedio", "imputable": 588000, "nuevo": false, "description": "Con Microsoft 365 trabaja con los programas más usados del mundo.", "pdf": "fichas/microsoft-365.pdf"}, {"codigo": 1238044827, "title": "Power BI Avanzado", "categoria": "informatica", "horas": 115, "nivel": "avanzado", "imputable": 644000, "nuevo": false, "description": "Conocimiento más profundo de esta interesante herramienta de inteligencia de negocios.", "pdf": "fichas/power-bi-avanzado.pdf"}, {"codigo": 1238058951, "title": "Microsoft Teams", "categoria": "informatica", "horas": 104, "nivel": "intermedio", "imputable": 582400, "nuevo": false, "description": "Herramientas para revolucionar tu espacio de trabajo, mejorar la comunicación y elevar tu productividad.", "pdf": "fichas/microsoft-teams.pdf"}, {"codigo": 1238044575, "title": "Liderazgo femenino", "categoria": "transversales", "horas": 100, "nivel": "intermedio", "imputable": 560000, "nuevo": false, "description": "Potencia tus habilidades e impulsa el cambio.", "pdf": "fichas/liderazgo-femenino.pdf"}, {"codigo": 1238040769, "title": "Oratoria laboral", "categoria": "transversales", "horas": 125, "nivel": "intermedio", "imputable": 700000, "nuevo": false, "description": "Herramientas necesarias para hablar en público en los ambientes laborales.", "pdf": "fichas/oratoria-laboral.pdf"}, {"codigo": 1238054620, "title": "Diversidad e inclusión laboral", "categoria": "transversales", "horas": 111, "nivel": "intermedio", "imputable": 621600, "nuevo": false, "description": "Descubre cómo la inclusión de la diversidad impulsa la innovación y el éxito en el trabajo.", "pdf": null}, {"codigo": 1238032261, "title": "Habilidades de adaptación laboral", "categoria": "transversales", "horas": 52, "nivel": "intermedio", "imputable": 291200, "nuevo": false, "description": "Saber abordar los cambios que se dan con frecuencia.", "pdf": "fichas/habilidades-de-adaptacion-laboral.pdf"}, {"codigo": 1238044802, "title": "Trabajo en equipo", "categoria": "transversales", "horas": 104, "nivel": "intermedio", "imputable": 582400, "nuevo": false, "description": "Este curso te entrega las herramientas para que puedas encausar a tu equipo.", "pdf": "fichas/trabajo-en-equipo.pdf"}, {"codigo": 1238032260, "title": "Resolución de conflictos laborales", "categoria": "transversales", "horas": 58, "nivel": "intermedio", "imputable": 324800, "nuevo": false, "description": "Conocimientos fundamentales sobre la comunicación en relación con los conflictos.", "pdf": "fichas/resolucion-de-conflictos-laborales.pdf"}, {"codigo": 1238072596, "title": "Liderazgo para equipos de alto desempeño", "categoria": "transversales", "horas": 100, "nivel": "intermedio", "imputable": 550000, "nuevo": false, "description": "Herramientas fundamentales para la dirección de equipos.", "pdf": "fichas/liderazgo-para-equipos-de-alto-desempeno.pdf"}, {"codigo": 1238072613, "title": "Liderazgo responsable", "categoria": "transversales", "horas": 96, "nivel": "intermedio", "imputable": 528000, "nuevo": false, "description": "Brinda los conocimientos necesarios para que quienes lideran puedan empoderarse.", "pdf": "fichas/liderazgo-responsable.pdf"}, {"codigo": 1238058134, "title": "Gestión del tiempo", "categoria": "transversales", "horas": 99, "nivel": "intermedio", "imputable": 554400, "nuevo": false, "description": "Herramientas y estrategias prácticas para mejorar la administración de tus tareas laborales.", "pdf": "fichas/gestion-del-tiempo.pdf"}, {"codigo": 1238058133, "title": "Métodos de negociación", "categoria": "transversales", "horas": 105, "nivel": "intermedio", "imputable": 588000, "nuevo": false, "description": "Herramientas para lograr acuerdos beneficiosos y justos.", "pdf": "fichas/metodos-de-negociacion.pdf"}, {"codigo": 1238053786, "title": "Técnicas de gestión para el cambio organizacional", "categoria": "transversales", "horas": 94, "nivel": "intermedio", "imputable": 526400, "nuevo": false, "description": "Descubre cómo desarrollar visiones poderosas, comunicarlas y gestionar la implementación con éxito.", "pdf": "fichas/tecnicas-de-gestion-para-el-cambio-organizacional.pdf"}, {"codigo": 1238054594, "title": "Finanzas personales", "categoria": "transversales", "horas": 110, "nivel": "intermedio", "imputable": 616000, "nuevo": false, "description": "Herramientas para comprender y tomar el control de tu vida financiera.", "pdf": "fichas/finanzas-personales.pdf"}, {"codigo": 1238046305, "title": "Habilidades transversales", "categoria": "transversales", "horas": 89, "nivel": "intermedio", "imputable": 498400, "nuevo": false, "description": "Distintas habilidades transversales requeridas para una comunicación efectiva.", "pdf": "fichas/habilidades-transversales.pdf"}, {"codigo": 1238046658, "title": "Creatividad e innovación", "categoria": "transversales", "horas": 104, "nivel": "intermedio", "imputable": 582400, "nuevo": false, "description": "Entender y aplicar ideas creativas para la optimización, innovación y resolución de problemas.", "pdf": "fichas/creatividad-e-innovacion.pdf"}, {"codigo": 1238056889, "title": "Procrastinación y optimización de la productividad", "categoria": "transversales", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Descubre las claves para superar la procrastinación y maximizar tu rendimiento laboral.", "pdf": "fichas/procrastinacion-y-optimizacion-de-la-productividad.pdf"}, {"codigo": 1238086724, "title": "No te digo no, te doy alternativas", "categoria": "transversales", "horas": 125, "nivel": "intermedio", "imputable": 687500, "nuevo": true, "description": "Transforma los “no se puede” en soluciones que generen confianza.", "pdf": "fichas/no-te-digo-no-te-doy-alternativas.pdf"}, {"codigo": 1238089561, "title": "Agilidad que inspira: liderar en tiempos de cambio", "categoria": "transversales", "horas": 122, "nivel": "intermedio", "imputable": 671000, "nuevo": true, "description": "Lidera el cambio con claridad, adaptabilidad y un impacto que inspira.", "pdf": "fichas/agilidad-que-inspira-liderar-en-tiempos-de-cambio.pdf"}, {"codigo": 1238044805, "title": "Gestión de Ventas", "categoria": "ventas", "horas": 105, "nivel": "intermedio", "imputable": 588000, "nuevo": false, "description": "Fundamentales sobre los requerimientos de un líder de ventas.", "pdf": "fichas/gestion-de-ventas.pdf"}, {"codigo": 1238046039, "title": "Canales de venta (omnicanalidad)", "categoria": "ventas", "horas": 107, "nivel": "intermedio", "imputable": 599200, "nuevo": false, "description": "Cómo definir roles, canales y utilizar herramientas de medición para aplicar una estrategia omnicanal.", "pdf": "fichas/canales-de-venta-omnicanalidad.pdf"}, {"codigo": 1238052236, "title": "Gestión efectiva en Retail", "categoria": "ventas", "horas": 106, "nivel": "intermedio", "imputable": 590000, "nuevo": false, "description": "Herramientas para estrategias de posicionamiento de productos, marketing y merchandising.", "pdf": "fichas/gestion-efectiva-en-retail.pdf"}, {"codigo": 1238055816, "title": "Servicio al cliente", "categoria": "ventas", "horas": 101, "nivel": "intermedio", "imputable": 565600, "nuevo": false, "description": "Herramientas para brindar un servicio excepcional en tu espacio laboral.", "pdf": "fichas/servicio-al-cliente.pdf"}, {"codigo": 1238053839, "title": "Excelencia en el servicio", "categoria": "ventas", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Herramientas para medir y mejorar tu servicio al cliente y la implementación de estrategias de excelencia.", "pdf": "fichas/excelencia-en-el-servicio.pdf"}, {"codigo": 1238056755, "title": "Storytelling en la venta consultiva", "categoria": "ventas", "horas": 102, "nivel": "intermedio", "imputable": 571200, "nuevo": false, "description": "Herramientas para fortalecer tus habilidades, desde los fundamentos hasta la aplicación práctica.", "pdf": "fichas/storytelling-en-la-venta-consultiva.pdf"}, {"codigo": 1238032680, "title": "Transporte y traslado de pacientes", "categoria": "salud", "horas": 74, "nivel": "intermedio", "imputable": 414400, "nuevo": false, "description": "Criterios fundamentales implicados en el traslado de pacientes, ya sea intrahospitalario, terrestre o aéreo.", "pdf": "fichas/transporte-y-traslado-de-pacientes.pdf"}, {"codigo": 1238041579, "title": "Primeros auxilios para el entorno laboral", "categoria": "salud", "horas": 140, "nivel": "intermedio", "imputable": 784000, "nuevo": false, "description": "Herramientas necesarias para poder auxiliar a trabajadores.", "pdf": "fichas/primeros-auxilios-para-el-entorno-laboral.pdf"}, {"codigo": 1238037712, "title": "Prevención del agotamiento laboral o burnout", "categoria": "salud", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Herramientas muy útiles para prevenir el burnout.", "pdf": "fichas/prevencion-del-agotamiento-laboral-o-burnout.pdf"}, {"codigo": 1238058953, "title": "IAAS", "categoria": "salud", "horas": 107, "nivel": "intermedio", "imputable": 599200, "nuevo": false, "description": "Habilidades necesarias para garantizar entornos seguros y libres de microorganismos.", "pdf": "fichas/iaas.pdf"}, {"codigo": 1238073823, "title": "TACUPEM Cuidado del adulto Mayor", "categoria": "salud", "horas": 125, "nivel": "intermedio", "imputable": 687500, "nuevo": false, "description": "Herramientas para el cuidado de adultos mayores.", "pdf": "fichas/tacupem-cuidado-del-adulto-mayor.pdf"}, {"codigo": 1238055726, "title": "Bienestar laboral", "categoria": "salud", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Herramientas para crear un ambiente laboral más saludable y equilibrado.", "pdf": "fichas/bienestar-laboral.pdf"}, {"codigo": 1238033781, "title": "Hábitos para una alimentación saludable", "categoria": "salud", "horas": 70, "nivel": "intermedio", "imputable": 392000, "nuevo": false, "description": "Conocimientos de los requerimientos nutricionales necesarios para llevar una dieta saludable.", "pdf": "fichas/habitos-para-una-alimentacion-saludable.pdf"}, {"codigo": 1238054635, "title": "Salud ocupacional", "categoria": "salud", "horas": 92, "nivel": "intermedio", "imputable": 515200, "nuevo": false, "description": "Capacitación en estrategias vitales de salud ocupacional y autocuidado en tu entorno laboral.", "pdf": "fichas/salud-ocupacional.pdf"}, {"codigo": 1238045251, "title": "Inglés Básico (A2)", "categoria": "idiomas", "horas": 78, "nivel": "básico", "imputable": 436800, "nuevo": false, "description": "Permite adquirir las competencias fundamentales para inglés laboral.", "pdf": "fichas/ingles-basico-a2.pdf"}, {"codigo": 1238045253, "title": "Inglés Avanzado (B2)", "categoria": "idiomas", "horas": 102, "nivel": "avanzado", "imputable": 571200, "nuevo": false, "description": "Orientado a personas que ya cuentan con una base sólida de conocimientos del idioma.", "pdf": "fichas/ingles-avanzado-b2.pdf"}, {"codigo": 1238045252, "title": "Inglés Intermedio (B1)", "categoria": "idiomas", "horas": 90, "nivel": "intermedio", "imputable": 504000, "nuevo": false, "description": "Dirigido a quienes dominan los conceptos básicos del inglés.", "pdf": "fichas/ingles-intermedio-b1.pdf"}, {"codigo": 1238043082, "title": "Portugués básico", "categoria": "idiomas", "horas": 105, "nivel": "básico", "imputable": 588000, "nuevo": false, "description": "Adquiere las competencias fundamentales del portugués para el ámbito laboral.", "pdf": "fichas/portugues-basico.pdf"}, {"codigo": 1238039871, "title": "Manejo de Grúa Horquilla", "categoria": "tecnicas", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Imprescindibles para trabajar en el manejo y operación de grúa horquilla.", "pdf": "fichas/manejo-de-grua-horquilla.pdf"}, {"codigo": 1238057511, "title": "Gestión de calidad ISO 9001:2015", "categoria": "tecnicas", "horas": 117, "nivel": "intermedio", "imputable": 655200, "nuevo": false, "description": "Habilidades para implementar y mantener un sistema de gestión de calidad bajo la norma ISO 9001:2015.", "pdf": "fichas/gestion-de-calidad-iso-9001-2015.pdf"}, {"codigo": 1238031214, "title": "Contabilidad para no especialistas", "categoria": "tecnicas", "horas": 52, "nivel": "intermedio", "imputable": 291200, "nuevo": false, "description": "Contabilidad y los principales elementos del registro de movimientos financieros.", "pdf": "fichas/contabilidad-para-no-especialistas.pdf"}, {"codigo": 1238041502, "title": "Resolución de problemas matemáticos", "categoria": "tecnicas", "horas": 98, "nivel": "intermedio", "imputable": 548800, "nuevo": false, "description": "Herramientas necesarias para identificar y resolver distintas operaciones matemáticas.", "pdf": "fichas/resolucion-de-problemas-matematicos.pdf"}, {"codigo": 1238042808, "title": "Selección y entrevista laboral", "categoria": "tecnicas", "horas": 95, "nivel": "intermedio", "imputable": 532000, "nuevo": false, "description": "Pasos para elaborar y realizar de forma correcta una entrevista de selección.", "pdf": "fichas/seleccion-y-entrevista-laboral.pdf"}, {"codigo": 1238057002, "title": "Reuniones y Presentaciones Efectivas", "categoria": "tecnicas", "horas": 95, "nivel": "intermedio", "imputable": 532000, "nuevo": false, "description": "Herramientas para la preparación y el manejo de reuniones y presentaciones.", "pdf": "fichas/reuniones-y-presentaciones-efectivas.pdf"}, {"codigo": 1238046563, "title": "Gestión de abastecimiento", "categoria": "tecnicas", "horas": 98, "nivel": "intermedio", "imputable": 548800, "nuevo": false, "description": "Técnicas de planificación y procesos para el abastecimiento de productos y materiales.", "pdf": "fichas/gestion-de-abastecimiento.pdf"}, {"codigo": 1238055729, "title": "Cómo medir y definir objetivos OKR, KPI y dar feedback", "categoria": "tecnicas", "horas": 102, "nivel": "intermedio", "imputable": 571200, "nuevo": false, "description": "Potencia tu capacidad de aplicar estas metodologías en la gestión organizacional.", "pdf": "fichas/como-medir-y-definir-objetivos-okr-kpi-y-dar-feedback.pdf"}, {"codigo": 1238057301, "title": "Gestión de riesgo empresarial", "categoria": "tecnicas", "horas": 101, "nivel": "intermedio", "imputable": 565600, "nuevo": false, "description": "Habilidades para identificar, evaluar y gestionar riesgos en cualquier entorno laboral.", "pdf": "fichas/gestion-de-riesgo-empresarial.pdf"}, {"codigo": 1238037710, "title": "Planificación y gestión básica de proyectos", "categoria": "tecnicas", "horas": 96, "nivel": "básico", "imputable": 537600, "nuevo": false, "description": "Una mirada global sobre las implicancias que tiene esta disciplina.", "pdf": "fichas/planificacion-y-gestion-basica-de-proyectos.pdf"}, {"codigo": 1238042764, "title": "Gestión de proyectos", "categoria": "tecnicas", "horas": 145, "nivel": "intermedio", "imputable": 812000, "nuevo": false, "description": "Para personas que quieren perfeccionar la gestión de proyectos.", "pdf": "fichas/gestion-de-proyectos.pdf"}, {"codigo": 1238042809, "title": "Análisis de datos para la toma de decisiones", "categoria": "tecnicas", "horas": 110, "nivel": "intermedio", "imputable": 616000, "nuevo": false, "description": "Conceptos básicos y las etapas del proceso de análisis de datos.", "pdf": "fichas/analisis-de-datos-para-la-toma-de-decisiones.pdf"}, {"codigo": 1238042912, "title": "Design thinking", "categoria": "tecnicas", "horas": 100, "nivel": "intermedio", "imputable": 560000, "nuevo": false, "description": "Conocimientos acerca de los pasos que se requieren para utilizar esta metodología.", "pdf": "fichas/design-thinking.pdf"}, {"codigo": 1238031632, "title": "Gramática profesional", "categoria": "tecnicas", "horas": 52, "nivel": "intermedio", "imputable": 291200, "nuevo": false, "description": "Normas de ortografía, puntuación y redacción para lograr una escritura formal, clara y efectiva en el entorno laboral.", "pdf": "fichas/gramatica-profesional.pdf"}, {"codigo": 1238041573, "title": "Reciclaje y diseño de huertos urbanos", "categoria": "emprendimiento", "horas": 100, "nivel": "intermedio", "imputable": 560000, "nuevo": false, "description": "Aplicación de conceptos básicos relacionados con los huertos urbanos.", "pdf": "fichas/reciclaje-y-diseno-de-huertos-urbanos.pdf"}, {"codigo": 1238039261, "title": "Paisajismo y Jardinería", "categoria": "emprendimiento", "horas": 96, "nivel": "intermedio", "imputable": 537600, "nuevo": false, "description": "Herramientas necesarias para iniciarte en emprendimientos de paisajismo y jardinería.", "pdf": "fichas/paisajismo-y-jardineria.pdf"}, {"codigo": 1238039872, "title": "Panadería y Repostería", "categoria": "emprendimiento", "horas": 94, "nivel": "intermedio", "imputable": 526400, "nuevo": false, "description": "Herramientas imprescindibles para trabajar en panadería y repostería.", "pdf": "fichas/panaderia-y-reposteria.pdf"}, {"codigo": 1238042159, "title": "Corte y confección básico", "categoria": "emprendimiento", "horas": 120, "nivel": "básico", "imputable": 672000, "nuevo": false, "description": "Fundamentales para iniciarse en el mundo de la costura.", "pdf": "fichas/corte-y-confeccion-basico.pdf"}, {"codigo": 1238061072, "title": "Gestión de Redes Sociales para empresas", "categoria": "marketing", "horas": 92, "nivel": "intermedio", "imputable": 515200, "nuevo": false, "description": "Gestiona redes como un pro: desde el análisis hasta el abordaje de crisis.", "pdf": "fichas/gestion-de-redes-sociales-para-empresas.pdf"}, {"codigo": 1238055317, "title": "Gestión de Ventas + Tablet", "categoria": "tablet", "horas": 121, "nivel": "intermedio", "imputable": 677600, "nuevo": false, "description": "Fundamentales sobre los requerimientos de un líder de ventas. Incluye tablet.", "pdf": "fichas/gestion-de-ventas-tablet.pdf"}, {"codigo": 1238055318, "title": "Inglés Básico (A2) + Tablet", "categoria": "tablet", "horas": 97, "nivel": "básico", "imputable": 543200, "nuevo": false, "description": "Adquiere las competencias fundamentales para inglés laboral. Incluye tablet.", "pdf": "fichas/ingles-basico-a2-tablet.pdf"}, {"codigo": 1238055319, "title": "Introducción al Power BI + Tablet", "categoria": "tablet", "horas": 130, "nivel": "intermedio", "imputable": 728000, "nuevo": false, "description": "Herramientas para iniciarte en el programa Power BI. Incluye tablet.", "pdf": "fichas/introduccion-al-power-bi-tablet.pdf"}];
+CURSOS.sort((a,b)=>(MEDIA[b.codigo]?1:0)-(MEDIA[a.codigo]?1:0));
+
+const F={cat:[],dur:[],niv:[],q:''};
+const KEY={cat:'cat',dur:'dur',niv:'niv'};
+const money=n=>'$'+n.toLocaleString('es-CL');
+const semanas=h=>Math.max(1,Math.round(h/10));
+const grid=document.getElementById('grid'),rail=document.getElementById('rail'),sidebar=document.getElementById('sidebar');
+const open={cat:true,dur:false,niv:false};
+const HOVER=window.matchMedia('(hover:hover)').matches;
+const conn=navigator.connection||{};
+const LITE=window.matchMedia('(prefers-reduced-motion:reduce)').matches||conn.saveData===true||/2g/.test(conn.effectiveType||'');
+
+function cotizar(){window.location.href='mailto:ventas@umine.com?subject='+encodeURIComponent('consulta catálogo umine 2026 — capacitación para mi empresa');}
+function toggleSidebar(v){sidebar.classList.toggle('on',v);document.getElementById('scrim').classList.toggle('on',v);}
+
+function brandArt(cat){
+  return `<div class="bthumb" style="--c:${cat.color}">
+    <svg class="broute" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-20 175 C 90 175 100 70 210 70 S 380 120 440 60" stroke="${cat.color}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-20 220 C 110 220 150 130 270 130" stroke="#ffd322" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <circle cx="210" cy="70" r="9" fill="#ffd322"/><circle cx="270" cy="130" r="8" fill="#00b3e7"/>
+    </svg><span class="bicon material-icons-round">${cat.icon}</span><span class="bmk">um<span class="i">i</span>ne</span>
+  </div>`;
+}
+
+/* rail — preview autoplay en todos los tiles (reciclando clips locales donde no hay clip propio) */
+const PREVIEW_POOL=['videos/superpoderes.mp4','videos/ia_hiper.mp4','videos/demo_reel.mp4','videos/intro_comunicacion.mp4','videos/intro_excel.mp4'];
+const posterOf=src=>src.replace('videos/','videos/posters/').replace('.mp4','.jpg');
+function tileVideo(src,poster){return `<video class="ftvid" data-src="${src}" poster="${poster}" muted loop playsinline preload="none" autoplay></video>`;}
+function buildRail(){
+  const feats=CURSOS.filter(c=>{const m=MEDIA[c.codigo];return m&&(m.drive||m.scorm);}).map(c=>({c,m:MEDIA[c.codigo]}));
+  let pi=0;
+  let html=feats.map(({c,m})=>{
+    const isScorm=!!m.scorm,cat=CATS[c.categoria],target=isScorm?m.scorm:driveEmbed(m.drive);
+    const own=!!m.native;
+    const src=own?m.native:PREVIEW_POOL[pi++%PREVIEW_POOL.length], pos=own?m.poster:posterOf(src);
+    const act=own?`openDrawer(${c.codigo})`:`openLB('${target}','${c.title.replace(/'/g,'')}')`;
+    return `<div class="ftile${own?'':' recycled'}" role="button" tabindex="0" onclick="${act}" onkeydown="if(event.key==='Enter')${act}">
+      ${brandArt(cat)}<img src="${pos}" loading="lazy" alt=""/>${tileVideo(src,pos)}<div class="grad"></div>
+      <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
+      <span class="stylechip ${isScorm?'sky':''}"><span class="material-icons-round" style="font-size:13px">${isScorm?'touch_app':'movie'}</span>${m.style}</span>
+      <span class="live">${own?'<span class="dot"></span>en vivo':`<span class="material-icons-round" style="font-size:12px">${isScorm?'open_in_new':'play_circle'}</span>${isScorm?'ver experiencia':'ver original'}`}</span>
+      <div class="fplay"><span class="material-icons-round">${isScorm?'open_in_new':'play_arrow'}</span></div>
+      <div class="ftxt"><small>${cat.short}</small><h3 class="nolow">${c.title}</h3></div></div>`;
+  }).join('');
+  // piezas adicionales reales sin curso propio en el grid (podcast, teaser)
+  function extraTile(item,icon){
+    const cat=CATS[CURSOS.find(c=>c.codigo===item.linkTo).categoria];
+    return `<div class="ftile" role="button" tabindex="0" onclick="openDrawer(${item.linkTo})" onkeydown="if(event.key==='Enter')openDrawer(${item.linkTo})">
+      ${brandArt(cat)}<img src="${item.poster}" loading="lazy" alt=""/>${tileVideo(item.native,item.poster)}<div class="grad"></div>
+      <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
+      <span class="stylechip"><span class="material-icons-round" style="font-size:13px">${icon}</span>${item.style}</span>
+      <span class="live"><span class="dot"></span>en vivo</span>
+      <div class="fplay"><span class="material-icons-round">play_arrow</span></div>
+      <div class="ftxt"><small>${cat.short}</small><h3 class="nolow">${item.title}</h3></div></div>`;
+  }
+  html+=extraTile(MEDIA.__podcast,'podcasts');
+  html+=extraTile(MEDIA.__teaser,'auto_awesome');
+  const es=PREVIEW_POOL[pi++%PREVIEW_POOL.length];
+  html+=`<div class="ftile recycled" role="button" tabindex="0" onclick="openLB('${EXPLORA360}','explora 360')" onkeydown="if(event.key==='Enter')openLB('${EXPLORA360}','explora 360')">
+      ${brandArt(CATS.tecnicas)}<img src="${posterOf(es)}" loading="lazy" alt=""/>${tileVideo(es,posterOf(es))}<div class="grad"></div>
+      <span class="stylechip sky"><span class="material-icons-round" style="font-size:13px">360</span>experiencia 360</span>
+      <span class="live"><span class="material-icons-round" style="font-size:12px">open_in_new</span>ver experiencia</span>
+      <div class="fplay"><span class="material-icons-round">open_in_new</span></div>
+      <div class="ftxt"><small>scorm interactivo</small><h3 class="nolow">explora 360°</h3></div></div>`;
+  rail.innerHTML=html;
+  rail.insertAdjacentHTML('beforeend',html); // set duplicado -> loop infinito sin salto
+  wireRail();
+  wireRailAutoscroll();
+}
+let railObs,railHT;
+function wireRail(){
+  if(railObs)railObs.disconnect();
+  if(LITE)return;
+  railObs=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target.querySelector('.ftvid'); if(!v)return;
+    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});e.target.classList.add('playing');}
+    else{v.pause();e.target.classList.remove('playing');}
+  }),{threshold:.25,root:rail});
+  rail.querySelectorAll('.ftile').forEach(t=>{
+    if(!t.querySelector('.ftvid'))return;
+    railObs.observe(t);
+    if(HOVER){t.addEventListener('mouseenter',()=>{clearTimeout(railHT);railHT=setTimeout(()=>{const v=t.querySelector('.ftvid');if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});t.classList.add('playing');},90);});t.addEventListener('mouseleave',()=>clearTimeout(railHT));}
+  });
+}
+/* auto-scroll continuo: loop infinito, pausa en hover/touch/scroll manual, respeta reduce-motion y pestaña oculta */
+function wireRailAutoscroll(){
+  if(LITE)return;
+  const halfWidth=rail.scrollWidth/2;
+  const SPEED=28; // px/s
+  let paused=false,resumeT,last=null,railVisible=true;
+  const io=new IntersectionObserver(es=>{railVisible=es[0].isIntersecting;},{threshold:0});
+  io.observe(rail);
+  function pause(){paused=true;clearTimeout(resumeT);}
+  function scheduleResume(delay){clearTimeout(resumeT);resumeT=setTimeout(()=>{paused=false;last=null;},delay);}
+  rail.addEventListener('mouseenter',pause);
+  rail.addEventListener('mouseleave',()=>scheduleResume(600));
+  rail.addEventListener('touchstart',pause,{passive:true});
+  rail.addEventListener('touchend',()=>scheduleResume(2500),{passive:true});
+  rail.addEventListener('wheel',()=>{pause();scheduleResume(2500);},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else scheduleResume(300);});
+  function step(ts){
+    if(last==null)last=ts;
+    const dt=(ts-last)/1000; last=ts;
+    if(!paused&&railVisible&&!drawer.classList.contains('on')){
+      rail.scrollLeft+=SPEED*dt;
+      if(rail.scrollLeft>=halfWidth)rail.scrollLeft-=halfWidth;
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* ---- filtros (sidebar) ---- */
+const counts={}; CURSOS.forEach(c=>counts[c.categoria]=(counts[c.categoria]||0)+1);
+const maxc=Math.max(1,...Object.values(counts));
+function nActivos(){return F.cat.length+F.dur.length+F.niv.length+(F.q.trim()?1:0);}
+function rowHTML(g,id,label,count,color,pct,on){
+  return `<div class="frow" onclick="toggle('${g}','${id.replace(/'/g,"")}')">
+    <span class="cbx ${on?'on':''}">${on?'<span class="material-icons-round">check</span>':''}</span>
+    <span class="flab">${color?`<span class="fdot" style="background:${color}"></span>`:''}<span class="ftext">${label}</span>${count!=null?`<span class="fcount">${count}</span>`:''}</span>
+    ${pct!=null?`<span class="fbar"><span style="width:${pct}%;background:${color}"></span></span>`:''}</div>`;
+}
+function fsec(key,title,icon,rows,active){
+  return `<div class="fsec ${open[key]?'':'closed'}">
+    <button class="fhead" onclick="toggleSec('${key}')"><span class="material-icons-round ic">${icon}</span><h4>${title}</h4>${active>0?`<span class="cnt">${active}</span>`:''}<span class="material-icons-round chev">expand_more</span></button>
+    <div class="frows">${rows}</div></div>`;
+}
+function buildSidebar(){
+  const catRows=Object.entries(CATS).filter(([k])=>counts[k]).map(([k,v])=>rowHTML('cat',k,v.label,counts[k],v.color,Math.round(counts[k]/maxc*100),F.cat.includes(k))).join('');
+  const durRows=DUR.map(d=>rowHTML('dur',d.id,d.label,null,null,null,F.dur.includes(d.id))).join('');
+  const nivRows=NIV.map(n=>rowHTML('niv',n.id,n.label,null,null,null,F.niv.includes(n.id))).join('');
+  const act=nActivos();
+  const chips=F.cat.map(id=>`<span class="sbchip" onclick="toggle('cat','${id}')">${CATS[id].short}<span class="material-icons-round">close</span></span>`).join('');
+  sidebar.innerHTML=`
+    <div class="sbtop">
+      <div class="sbtitle"><span class="material-icons-round">tune</span><h3>filtros</h3>${act>0?`<span class="badge">${act}</span>`:''}
+        ${act>0?'<span class="clear" onclick="clearF()">limpiar</span>':''}
+        <button class="clear closem" style="background:none;border:none;cursor:pointer;display:none" onclick="toggleSidebar(false)"><span class="material-icons-round" style="color:var(--muted)">close</span></button>
+      </div>
+      <p class="sbcount"><b>${aplicar().length}</b> cursos encontrados</p>
+      ${chips?`<div class="sbchips">${chips}</div>`:''}
+    </div>
+    ${fsec('cat','área temática','category',catRows,F.cat.length)}
+    ${fsec('dur','duración','schedule',durRows,F.dur.length)}
+    ${fsec('niv','nivel','bar_chart',nivRows,F.niv.length)}`;
+  // mostrar boton cerrar en mobile
+  const cm=sidebar.querySelector('.closem'); if(window.matchMedia('(max-width:900px)').matches&&cm)cm.style.display='inline-flex';
+}
+function toggleSec(k){open[k]=!open[k];buildSidebar();}
+function toggle(g,id){const a=F[g];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);render();buildSidebar();}
+function clearF(){F.cat=[];F.dur=[];F.niv=[];render();buildSidebar();}
+
+function aplicar(){
+  return CURSOS.filter(c=>{
+    if(F.q.trim()){const q=F.q.toLowerCase();if(!(c.title.toLowerCase().includes(q)||c.description.toLowerCase().includes(q)||CATS[c.categoria].label.includes(q)))return false;}
+    if(F.dur.length&&!F.dur.some(id=>DUR.find(d=>d.id===id).f(c.horas)))return false;
+    if(F.niv.length&&!F.niv.includes(c.nivel))return false;
+    if(F.cat.length&&!F.cat.includes(c.categoria))return false;
+    return true;
+  });
+}
+
+/* grid */
+function thumbInner(c){
+  const m=MEDIA[c.codigo],cat=CATS[c.categoria];
+  if(m&&m.native) return `${brandArt(cat)}<img class="poster" src="${m.poster}" loading="lazy" alt=""/><video class="cardvid" data-src="${m.native}" poster="${m.poster}" muted loop playsinline preload="none" autoplay></video>`;
+  if(m&&m.drive) return `${brandArt(cat)}<img class="poster" src="${driveThumb(m.drive)}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.remove()"/>`;
+  return brandArt(cat);
+}
+function render(){
+  const list=aplicar();
+  document.getElementById('cN').textContent=list.length;
+  if(!list.length){grid.innerHTML='<div class="empty"><span class="material-icons-round">search_off</span><p>no hay cursos con esos filtros</p></div>';return;}
+  grid.innerHTML=list.map((c,i)=>{
+    const cat=CATS[c.categoria],m=MEDIA[c.codigo];
+    const hasNative=m&&m.native,media=m&&(m.native||m.drive||m.scorm);
+    const mediaLabel=m?(m.native?'vista previa real':(m.drive?'video':'interactivo')):'';
+    return `<article class="card" role="button" tabindex="0" aria-label="${c.title}" onclick='openDrawer(${c.codigo})' onkeydown="if(event.key==='Enter')openDrawer(${c.codigo})">
+      <div class="thumb">${thumbInner(c)}<div class="scan"></div>
+        <span class="catpill"><span class="material-icons-round">${cat.icon}</span>${cat.short}</span>
+        ${c.nuevo?'<span class="newpill">nuevo</span>':''}
+        ${media?`<span class="mediapill"><span class="dot"></span><span class="material-icons-round">${m.scorm?'touch_app':'movie'}</span>${mediaLabel}</span>`:''}
+        ${media&&!hasNative?'<span class="playorb"><span class="material-icons-round">play_arrow</span></span>':''}
+      </div>
+      <div class="cbody"><h3>${c.title}</h3><p>${c.description}</p>
+        <div class="cmeta"><span class="m"><span class="material-icons-round">schedule</span>${c.horas} h</span>
+          <span class="m"><span class="material-icons-round">event</span>≈${semanas(c.horas)} sem</span>
+          <span class="price"><b>${money(c.imputable)}</b><i>imputable sence</i></span></div>
+      </div></article>`;
+  }).join('');
+  wireVideos();
+}
+function activate(card){const v=card.querySelector('.cardvid');if(!v)return;if(!v.src)v.src=v.dataset.src;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add('playing');}
+function deactivate(card){const v=card.querySelector('.cardvid');if(!v)return;v.pause();card.classList.remove('playing');}
+let vidObs,hoverT;
+function wireVideos(){
+  if(vidObs)vidObs.disconnect();
+  if(LITE)return;
+  vidObs=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?activate(e.target):deactivate(e.target);}),{threshold:.25,rootMargin:'0px 0px 10% 0px'});
+  grid.querySelectorAll('.card').forEach(card=>{if(!card.querySelector('.cardvid'))return;vidObs.observe(card);
+    if(HOVER){card.addEventListener('mouseenter',()=>{clearTimeout(hoverT);hoverT=setTimeout(()=>activate(card),90);});card.addEventListener('mouseleave',()=>clearTimeout(hoverT));}});
+}
+
+/* drawer */
+const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+const dimg=document.getElementById('dimg'),dvid=document.getElementById('dvid'),dport=document.getElementById('dportrait'),dbrand=document.getElementById('dbrand');
+let curMedia=null,lastFocus=null;
+function openDrawer(cod){
+  const c=CURSOS.find(x=>x.codigo===cod),cat=CATS[c.categoria],m=MEDIA[cod];curMedia=m;lastFocus=document.activeElement;
+  dvid.pause();dvid.style.display='none';dvid.removeAttribute('src');dimg.style.display='none';
+  dbrand.innerHTML=brandArt(cat);dbrand.style.display='block';
+  document.getElementById('dplay').classList.add('hide');dport.classList.add('hide');
+  if(m&&m.native){dvid.style.display='block';dvid.poster=m.poster;dvid.src=m.native;dvid.muted=true;dvid.play().catch(()=>{});dport.src=m.poster;dport.classList.remove('hide');}
+  else if(m&&m.drive){dimg.style.display='block';dimg.src=driveThumb(m.drive);dimg.onerror=()=>{dimg.style.display='none';};dport.src=driveThumb(m.drive,400);dport.classList.remove('hide');document.getElementById('dplay').classList.remove('hide');}
+  else if(m&&m.scorm){document.getElementById('dplay').classList.remove('hide');}
+  document.getElementById('dKick').textContent=cat.short+' · sence';
+  document.getElementById('dTitle').textContent=c.title;
+  document.getElementById('ctaMail').href='mailto:ventas@umine.com?subject='+encodeURIComponent('cotización curso: '+c.title+' — mi empresa');
+  const ctaPdf=document.getElementById('ctaPdf');
+  if(c.pdf){ctaPdf.href=c.pdf;ctaPdf.classList.remove('disabled');ctaPdf.removeAttribute('aria-disabled');}
+  else{ctaPdf.href='#';ctaPdf.classList.add('disabled');ctaPdf.setAttribute('aria-disabled','true');}
+  const interactive=m&&(m.drive||m.scorm);
+  document.getElementById('dbody').innerHTML=`
+    <div class="badges"><span class="bdg sky"><span class="material-icons-round" style="font-size:13px">cast</span>e-learning autogestionado</span>
+      <span class="bdg kiwi"><span class="material-icons-round" style="font-size:13px">verified</span>imputable sence</span>
+      ${m?`<span class="bdg lemon"><span class="material-icons-round" style="font-size:13px">auto_awesome</span>${m.style}</span>`:''}</div>
+    <div class="dsect"><h4><span class="material-icons-round">my_location</span>lo que tu equipo logra</h4><p>${c.description}</p></div>
+    <div class="g3">
+      <div class="stat"><div class="ic"><span class="material-icons-round">schedule</span></div><b>${c.horas} h</b><span>duración</span></div>
+      <div class="stat"><div class="ic"><span class="material-icons-round">event_available</span></div><b>≈ ${semanas(c.horas)} sem</b><span>estimado</span></div>
+      <div class="stat"><div class="ic"><span class="material-icons-round">payments</span></div><b>${money(c.imputable)}</b><span>imputable</span></div></div>
+    <p class="finePrint">franquicia tributaria sence — sujeto a tope legal por trabajador. nivel: ${c.nivel}.</p>
+    ${interactive?`<button class="interbtn" onclick="openLB('${m.scorm?m.scorm:driveEmbed(m.drive)}','${c.title.replace(/'/g,'')}')">
+        <span class="ic"><span class="material-icons-round">${m.scorm?'touch_app':'play_arrow'}</span></span>
+        <span><b>${m.scorm?'abrir demo interactivo':'ver clip en pantalla completa'}</b><span>${m.style}</span></span>
+        <span class="material-icons-round arr">arrow_forward</span></button>`:''}
+    <div class="dsect"><h4><span class="material-icons-round">movie_filter</span>por qué se termina</h4>
+      <p>${m?(m.native?'esto es contenido real del curso. el mismo nivel de producción que mantiene a tus colaboradores viendo hasta el final.':(m.scorm?'incluye una experiencia interactiva (scorm) que tu equipo recorre dentro del curso.':'video del nuevo estándar audiovisual umine. reprodúcelo en pantalla completa.')):'producción audiovisual de estudio umine en cada módulo: el estándar que sube la finalización.'}</p></div>`;
+  drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';
+}
+function drawerPlay(){if(curMedia&&curMedia.drive)openLB(driveEmbed(curMedia.drive),document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.scorm)openLB(curMedia.scorm,document.getElementById('dTitle').textContent);}
+function closeDrawer(){drawer.classList.remove('on');scrim.classList.remove('on');dvid.pause();document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+
+const lb=document.getElementById('lb'),lbinner=document.getElementById('lbinner');
+function openLB(url,cap){
+  // articulate/scorm bloquea iframes (X-Frame-Options) -> abrir en pestaña nueva
+  if(/articulate\.com|storyline|rise\.com/.test(url)){window.open(url,'_blank','noopener');return;}
+  const old=lbinner.querySelector('iframe');if(old)old.remove();const f=document.createElement('iframe');f.src=url;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;lbinner.appendChild(f);document.getElementById('lbcap').textContent=cap||'';lb.classList.add('on');document.body.style.overflow='hidden';}
+function closeLB(){lb.classList.remove('on');const f=lbinner.querySelector('iframe');if(f)f.remove();if(!drawer.classList.contains('on'))document.body.style.overflow='';}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB();closeDrawer();toggleSidebar(false);}});
+
+function onSearch(v){F.q=v;render();buildSidebar();}
+document.getElementById('qh').addEventListener('input',e=>onSearch(e.target.value));
+
+buildRail();buildSidebar();render();
+</script>
+</body>
+</html>
