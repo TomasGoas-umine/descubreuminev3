@@ -36,7 +36,6 @@
   .hsearchmini{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 14px;width:260px;max-width:34vw}
   .hsearchmini .material-icons-round{font-size:18px;color:var(--muted)}
   .hsearchmini input{border:none;outline:none;background:transparent;font-family:var(--font);font-size:13.5px;color:var(--navy);width:100%;text-transform:lowercase}
-  .hbtn{background:var(--navy);color:#fff;border:none;border-radius:99px;padding:10px 18px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--font);white-space:nowrap}
 
   /* hero compacto */
   .hero{position:relative;z-index:2;background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
@@ -237,10 +236,9 @@
   <header>
     <div class="hwrap">
       <a class="logo" href="#">um<span class="i">i</span>ne</a>
-      <nav class="nav"><a href="#cursos">catálogo</a><a href="#nuevo">nuevo estándar</a><a onclick="cotizar()">contacto</a></nav>
+      <nav class="nav"><a href="#cursos">catálogo</a><a href="#nuevo">nuevo estándar</a></nav>
       <div class="hspace"></div>
       <label class="hsearchmini"><span class="material-icons-round">search</span><input id="qh" placeholder="buscar curso…"/></label>
-      <button class="hbtn" onclick="cotizar()">contacto</button>
     </div>
   </header>
 
@@ -375,7 +373,6 @@ const HOVER=window.matchMedia('(hover:hover)').matches;
 const conn=navigator.connection||{};
 const LITE=window.matchMedia('(prefers-reduced-motion:reduce)').matches||conn.saveData===true||/2g/.test(conn.effectiveType||'');
 
-function cotizar(){window.location.href='mailto:ventas@umine.com?subject='+encodeURIComponent('consulta catálogo umine 2026 — capacitación para mi empresa');}
 function toggleSidebar(v){sidebar.classList.toggle('on',v);document.getElementById('scrim').classList.toggle('on',v);}
 
 function brandArt(cat){
