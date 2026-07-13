@@ -62,8 +62,23 @@
   .sechead h2 b{color:var(--sky)}
   .sechead p{font-size:13px;color:var(--muted);margin-top:7px;max-width:54ch;font-weight:500}
   .secright{font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600}
+  .railnav{display:flex;align-items:center;gap:10px}
+  .railnav span{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .railbtn{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:0 6px 16px -10px rgba(29,42,78,.35)}
+  .railbtn:hover{border-color:var(--sky);color:var(--sky)}
+  .railbtn .material-icons-round{font-size:20px}
 
-  .rail{display:flex;gap:18px;overflow-x:auto;padding:6px 28px 26px;max-width:1320px;margin:0 auto;-webkit-overflow-scrolling:touch}
+  .rail{display:flex;gap:18px;overflow-x:auto;padding:6px 28px 10px;max-width:1320px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .railprog{max-width:1320px;margin:0 auto;padding:0 28px 26px}
+  .railprog i{display:block;height:5px;border-radius:99px;background:var(--soft);position:relative;overflow:hidden}
+  .railprog i::after{content:"";position:absolute;top:0;left:0;height:100%;width:22%;border-radius:99px;background:var(--sky);transform:translateX(var(--x,0px));transition:transform .1s linear}
+  .mutebtn{position:absolute;top:12px;right:12px;z-index:6;width:34px;height:34px;border-radius:50%;background:rgba(14,24,48,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s,background .2s}
+  .mutebtn:hover{background:rgba(14,24,48,.8)}
+  .mutebtn .material-icons-round{font-size:18px}
+  .card:hover .mutebtn,.ftile:hover .mutebtn,.card.playing .mutebtn,.ftile.playing .mutebtn{opacity:1}
+
+
   .ftile{position:relative;flex:0 0 360px;height:220px;border-radius:22px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--navy);box-shadow:0 20px 40px -28px rgba(29,42,78,.45)}
   .ftile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .6s ease}.ftile:hover img{transform:scale(1.07)}
   .ftile .ftvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .45s}
@@ -277,10 +292,15 @@
         <svg width="36" height="22" viewBox="0 0 36 22" fill="none"><path d="M2 18 C 10 18 12 6 20 6 S 32 10 34 4" stroke="#ffd322" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="6" r="4.5" fill="#00b3e7"/></svg>
         <div><h2>nuevo estándar <b>audiovisual</b></h2><p>ia hiperrealista, animación de autor y experiencias interactivas — contenido propio de umine.</p></div>
       </div>
-      <span class="secright">desliza →</span>
+      <div class="railnav">
+        <span>desliza</span>
+        <button class="railbtn" id="railPrev" aria-label="anterior" type="button"><span class="material-icons-round">chevron_left</span></button>
+        <button class="railbtn" id="railNext" aria-label="siguiente" type="button"><span class="material-icons-round">chevron_right</span></button>
+      </div>
     </div>
   </div>
   <div class="rail" id="rail"></div>
+  <div class="railprog"><i></i></div>
 
   <section class="catalog" id="cursos">
     <div class="catwrap">
@@ -398,7 +418,7 @@ function buildRail(){
     const src=own?m.native:PREVIEW_POOL[pi++%PREVIEW_POOL.length], pos=own?m.poster:posterOf(src);
     const act=own?`openDrawer(${c.codigo})`:`openLB('${target}','${c.title.replace(/'/g,'')}')`;
     return `<div class="ftile${own?'':' recycled'}" role="button" tabindex="0" onclick="${act}" onkeydown="if(event.key==='Enter')${act}">
-      ${brandArt(cat)}<img src="${pos}" loading="lazy" alt=""/>${tileVideo(src,pos)}<div class="grad"></div>
+      ${brandArt(cat)}<img src="${pos}" loading="lazy" alt=""/>${tileVideo(src,pos)}${own?muteBtn():''}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
       <span class="stylechip ${isScorm?'sky':''}"><span class="material-icons-round" style="font-size:13px">${isScorm?'touch_app':'movie'}</span>${m.style}</span>
       <span class="live">${own?'<span class="dot"></span>en vivo':`<span class="material-icons-round" style="font-size:12px">${isScorm?'open_in_new':'play_circle'}</span>${isScorm?'ver experiencia':'ver original'}`}</span>
@@ -409,7 +429,7 @@ function buildRail(){
   function extraTile(item,icon){
     const cat=CATS[CURSOS.find(c=>c.codigo===item.linkTo).categoria];
     return `<div class="ftile" role="button" tabindex="0" onclick="openDrawer(${item.linkTo})" onkeydown="if(event.key==='Enter')openDrawer(${item.linkTo})">
-      ${brandArt(cat)}<img src="${item.poster}" loading="lazy" alt=""/>${tileVideo(item.native,item.poster)}<div class="grad"></div>
+      ${brandArt(cat)}<img src="${item.poster}" loading="lazy" alt=""/>${tileVideo(item.native,item.poster)}${muteBtn()}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
       <span class="stylechip"><span class="material-icons-round" style="font-size:13px">${icon}</span>${item.style}</span>
       <span class="live"><span class="dot"></span>en vivo</span>
@@ -436,25 +456,44 @@ function wireRail(){
   if(LITE)return;
   railObs=new IntersectionObserver(es=>es.forEach(e=>{
     const v=e.target.querySelector('.ftvid'); if(!v)return;
-    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});e.target.classList.add('playing');}
+    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(v.dataset.userUnmuted!=='1')v.muted=true;v.play().catch(()=>{});e.target.classList.add('playing');}
     else{v.pause();e.target.classList.remove('playing');}
   }),{threshold:.25,root:rail});
   rail.querySelectorAll('.ftile').forEach(t=>{
     if(!t.querySelector('.ftvid'))return;
     railObs.observe(t);
-    if(HOVER){t.addEventListener('mouseenter',()=>{clearTimeout(railHT);railHT=setTimeout(()=>{const v=t.querySelector('.ftvid');if(!v.src)v.src=v.dataset.src;v.muted=true;v.play().catch(()=>{});t.classList.add('playing');},90);});t.addEventListener('mouseleave',()=>clearTimeout(railHT));}
+    if(HOVER){t.addEventListener('mouseenter',()=>{clearTimeout(railHT);railHT=setTimeout(()=>{const v=t.querySelector('.ftvid');if(!v.src)v.src=v.dataset.src;if(v.dataset.userUnmuted!=='1')v.muted=true;v.play().catch(()=>{});t.classList.add('playing');},90);});t.addEventListener('mouseleave',()=>clearTimeout(railHT));}
   });
 }
 /* auto-scroll continuo: loop infinito, pausa en hover/touch/scroll manual, respeta reduce-motion y pestaña oculta */
 function wireRailAutoscroll(){
-  if(LITE)return;
+  const prog=document.querySelector('.railprog i');
   const halfWidth=rail.scrollWidth/2;
-  const SPEED=28; // px/s
   let paused=false,resumeT,last=null,railVisible=true;
-  const io=new IntersectionObserver(es=>{railVisible=es[0].isIntersecting;},{threshold:0});
-  io.observe(rail);
   function pause(){paused=true;clearTimeout(resumeT);}
   function scheduleResume(delay){clearTimeout(resumeT);resumeT=setTimeout(()=>{paused=false;last=null;},delay);}
+
+  // wraparound + barra de progreso: reacciona a CUALQUIER scroll (auto, manual, nudge, drag)
+  rail.addEventListener('scroll',()=>{
+    if(halfWidth<=0)return;
+    if(rail.scrollLeft>=halfWidth)rail.scrollLeft-=halfWidth;
+    else if(rail.scrollLeft<0)rail.scrollLeft+=halfWidth;
+    if(prog){
+      const frac=Math.max(0,Math.min(1,rail.scrollLeft/halfWidth));
+      prog.style.setProperty('--x',(frac*prog.clientWidth*0.78)+'px');
+    }
+  },{passive:true});
+
+  // botones prev/next: navegación manual real (arregla "desliza →" que no hacía nada)
+  const NUDGE=396;
+  function nudge(dir){pause();rail.scrollBy({left:dir*NUDGE,behavior:'smooth'});scheduleResume(2500);}
+  document.getElementById('railPrev')?.addEventListener('click',()=>nudge(-1));
+  document.getElementById('railNext')?.addEventListener('click',()=>nudge(1));
+
+  if(LITE)return; // sin auto-scroll continuo; los botones prev/next y el progreso siguen funcionando
+  const SPEED=28; // px/s
+  const io=new IntersectionObserver(es=>{railVisible=es[0].isIntersecting;},{threshold:0});
+  io.observe(rail);
   rail.addEventListener('mouseenter',pause);
   rail.addEventListener('mouseleave',()=>scheduleResume(600));
   rail.addEventListener('touchstart',pause,{passive:true});
@@ -466,7 +505,6 @@ function wireRailAutoscroll(){
     const dt=(ts-last)/1000; last=ts;
     if(!paused&&railVisible&&!drawer.classList.contains('on')){
       rail.scrollLeft+=SPEED*dt;
-      if(rail.scrollLeft>=halfWidth)rail.scrollLeft-=halfWidth;
     }
     requestAnimationFrame(step);
   }
@@ -524,9 +562,17 @@ function aplicar(){
 }
 
 /* grid */
+function muteBtn(){return `<button class="mutebtn" onclick="event.stopPropagation();toggleMute(this)" aria-label="activar sonido" type="button"><span class="material-icons-round">volume_off</span></button>`;}
+function toggleMute(btn){
+  const v=btn.closest('.thumb,.ftile').querySelector('video');
+  if(!v)return;
+  v.muted=!v.muted;
+  v.dataset.userUnmuted=v.muted?'':'1';
+  btn.querySelector('.material-icons-round').textContent=v.muted?'volume_off':'volume_up';
+}
 function thumbInner(c){
   const m=MEDIA[c.codigo],cat=CATS[c.categoria];
-  if(m&&m.native) return `${brandArt(cat)}<img class="poster" src="${m.poster}" loading="lazy" alt=""/><video class="cardvid" data-src="${m.native}" poster="${m.poster}" muted loop playsinline preload="none" autoplay></video>`;
+  if(m&&m.native) return `${brandArt(cat)}<img class="poster" src="${m.poster}" loading="lazy" alt=""/><video class="cardvid" data-src="${m.native}" poster="${m.poster}" muted loop playsinline preload="none" autoplay></video>${muteBtn()}`;
   if(m&&m.drive) return `${brandArt(cat)}<img class="poster" src="${driveThumb(m.drive)}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.remove()"/>`;
   return brandArt(cat);
 }
@@ -553,7 +599,7 @@ function render(){
   }).join('');
   wireVideos();
 }
-function activate(card){const v=card.querySelector('.cardvid');if(!v)return;if(!v.src)v.src=v.dataset.src;v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add('playing');}
+function activate(card){const v=card.querySelector('.cardvid');if(!v)return;if(!v.src)v.src=v.dataset.src;if(v.dataset.userUnmuted!=='1')v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{});card.classList.add('playing');}
 function deactivate(card){const v=card.querySelector('.cardvid');if(!v)return;v.pause();card.classList.remove('playing');}
 let vidObs,hoverT;
 function wireVideos(){
@@ -582,7 +628,11 @@ function openDrawer(cod){
   const ctaPdf=document.getElementById('ctaPdf');
   if(c.pdf){ctaPdf.href=c.pdf;ctaPdf.classList.remove('disabled');ctaPdf.removeAttribute('aria-disabled');}
   else{ctaPdf.href='#';ctaPdf.classList.add('disabled');ctaPdf.setAttribute('aria-disabled','true');}
-  const interactive=m&&(m.drive||m.scorm);
+  // el clip local (native) ya reproduce arriba: nunca lo mandamos al embed de Drive (poco fiable, a veces
+  // cae a "descargar" o muestra la interfaz cruda de Drive). el botón "interactivo" queda solo para scorm
+  // o para el caso (hoy inexistente) de un curso con SOLO drive y sin clip local.
+  const nativeBig=m&&m.native;
+  const interactive=m&&!m.native&&(m.drive||m.scorm);
   document.getElementById('dbody').innerHTML=`
     <div class="badges"><span class="bdg sky"><span class="material-icons-round" style="font-size:13px">cast</span>e-learning autogestionado</span>
       <span class="bdg kiwi"><span class="material-icons-round" style="font-size:13px">verified</span>imputable sence</span>
@@ -593,6 +643,10 @@ function openDrawer(cod){
       <div class="stat"><div class="ic"><span class="material-icons-round">event_available</span></div><b>≈ ${semanas(c.horas)} sem</b><span>estimado</span></div>
       <div class="stat"><div class="ic"><span class="material-icons-round">payments</span></div><b>${money(c.imputable)}</b><span>imputable</span></div></div>
     <p class="finePrint">franquicia tributaria sence — sujeto a tope legal por trabajador. nivel: ${c.nivel}.</p>
+    ${nativeBig?`<button class="interbtn" onclick="openLBVideo('${m.native}','${m.poster}','${c.title.replace(/'/g,'')}')">
+        <span class="ic"><span class="material-icons-round">fullscreen</span></span>
+        <span><b>ver en pantalla completa, con sonido</b><span>${m.style}</span></span>
+        <span class="material-icons-round arr">arrow_forward</span></button>`:''}
     ${interactive?`<button class="interbtn" onclick="openLB('${m.scorm?m.scorm:driveEmbed(m.drive)}','${c.title.replace(/'/g,'')}')">
         <span class="ic"><span class="material-icons-round">${m.scorm?'touch_app':'play_arrow'}</span></span>
         <span><b>${m.scorm?'abrir demo interactivo':'ver clip en pantalla completa'}</b><span>${m.style}</span></span>
@@ -601,15 +655,30 @@ function openDrawer(cod){
       <p>${m?(m.native?'esto es contenido real del curso. el mismo nivel de producción que mantiene a tus colaboradores viendo hasta el final.':(m.scorm?'incluye una experiencia interactiva (scorm) que tu equipo recorre dentro del curso.':'video del nuevo estándar audiovisual umine. reprodúcelo en pantalla completa.')):'producción audiovisual de estudio umine en cada módulo: el estándar que sube la finalización.'}</p></div>`;
   drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';
 }
-function drawerPlay(){if(curMedia&&curMedia.drive)openLB(driveEmbed(curMedia.drive),document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.scorm)openLB(curMedia.scorm,document.getElementById('dTitle').textContent);}
+function drawerPlay(){if(curMedia&&curMedia.native)openLBVideo(curMedia.native,curMedia.poster,document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.drive)openLB(driveEmbed(curMedia.drive),document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.scorm)openLB(curMedia.scorm,document.getElementById('dTitle').textContent);}
 function closeDrawer(){drawer.classList.remove('on');scrim.classList.remove('on');dvid.pause();document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 
 const lb=document.getElementById('lb'),lbinner=document.getElementById('lbinner');
+function clearLB(){const el=lbinner.querySelector('iframe,video');if(el){if(el.tagName==='VIDEO')el.pause();el.remove();}}
+function openLBVideo(src,poster,cap){
+  clearLB();
+  const v=document.createElement('video');
+  v.src=src;v.poster=poster||'';v.controls=true;v.autoplay=true;v.playsInline=true;
+  v.style.cssText='width:100%;height:100%;object-fit:contain;background:#000';
+  lbinner.appendChild(v);
+  document.getElementById('lbcap').textContent=cap||'';
+  lb.classList.add('on');document.body.style.overflow='hidden';
+}
 function openLB(url,cap){
   // articulate/scorm bloquea iframes (X-Frame-Options) -> abrir en pestaña nueva
   if(/articulate\.com|storyline|rise\.com/.test(url)){window.open(url,'_blank','noopener');return;}
-  const old=lbinner.querySelector('iframe');if(old)old.remove();const f=document.createElement('iframe');f.src=url;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;lbinner.appendChild(f);document.getElementById('lbcap').textContent=cap||'';lb.classList.add('on');document.body.style.overflow='hidden';}
-function closeLB(){lb.classList.remove('on');const f=lbinner.querySelector('iframe');if(f)f.remove();if(!drawer.classList.contains('on'))document.body.style.overflow='';}
+  clearLB();
+  const f=document.createElement('iframe');f.src=url;
+  // sin allowFullscreen: si el video interno pide fullscreen nativo, tapa nuestro botón "cerrar" y no hay
+  // forma de volver salvo el atrás del navegador. el modal ya es grande (16:9, hasta 1100px), no lo necesita.
+  f.allow='autoplay; encrypted-media';
+  lbinner.appendChild(f);document.getElementById('lbcap').textContent=cap||'';lb.classList.add('on');document.body.style.overflow='hidden';}
+function closeLB(){lb.classList.remove('on');clearLB();if(!drawer.classList.contains('on'))document.body.style.overflow='';}
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB();closeDrawer();toggleSidebar(false);}});
 
