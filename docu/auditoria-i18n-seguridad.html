@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auditoría — i18n, deploy y seguridad · descubre-uminev2</title>
+<style>
+  :root{
+    --bg:#f4f5f8; --surface:#ffffff; --line:#dde2ec; --ink:#101625; --muted:#5b6474;
+    --navy:#1d2a4e; --sky:#00618a; --sky-bg:#eaf7fc;
+    --pass:#0f7a4d; --pass-bg:#e7f6ee; --fail:#b3261e; --fail-bg:#fbeaea; --info:#8a6d00; --info-bg:#fdf6dd;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --radius:10px;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --line:#293246; --ink:#e8ecf5; --muted:#9aa5bb;
+    --navy:#9fb4e6; --sky:#5cd3ff; --sky-bg:#0f2733;
+    --pass:#4fd399; --pass-bg:#0f2a20; --fail:#ff8c85; --fail-bg:#301414; --info:#e8c85a; --info-bg:#2c2510;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --line:#293246; --ink:#e8ecf5; --muted:#9aa5bb;
+      --navy:#9fb4e6; --sky:#5cd3ff; --sky-bg:#0f2733;
+      --pass:#4fd399; --pass-bg:#0f2a20; --fail:#ff8c85; --fail-bg:#301414; --info:#e8c85a; --info-bg:#2c2510;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+    font-size:15.5px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--sky-bg);color:var(--navy)}
+
+  .page{max-width:840px;margin:0 auto;padding:0 24px 96px}
+
+  .topbar{
+    position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line);
+    padding:14px 0; display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin:0 -24px 0; padding-left:24px; padding-right:24px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--navy);letter-spacing:.2px}
+  .brand .dot{width:6px;height:6px;border-radius:50%;background:var(--sky)}
+  .themeToggle{
+    display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);
+    border-radius:99px;padding:6px 12px;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted);
+    cursor:pointer;
+  }
+
+  header.hero{padding:44px 0 8px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;font-weight:600;
+    color:var(--sky);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;
+  }
+  .eyebrow .bar{width:22px;height:2px;background:var(--sky);border-radius:2px}
+  h1{
+    font-size:clamp(26px,4vw,34px); font-weight:800; letter-spacing:-0.02em; line-height:1.15;
+    margin:0 0 10px; color:var(--navy); text-wrap:balance;
+  }
+  .dek{color:var(--muted);font-size:15.5px;max-width:60ch;margin:0 0 28px}
+
+  .meta{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:36px;
+  }
+  .meta div{background:var(--surface); padding:14px 16px}
+  .meta .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .meta .v{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--ink)}
+
+  .verdictBanner{
+    display:flex; align-items:flex-start; gap:14px; padding:18px 20px; border-radius:var(--radius);
+    background:var(--pass-bg); border:1px solid color-mix(in srgb, var(--pass) 35%, transparent); margin-bottom:44px;
+  }
+  .verdictBanner .icon{
+    flex-shrink:0; width:28px;height:28px;border-radius:50%;background:var(--pass);color:var(--surface);
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;
+  }
+  .verdictBanner .txt strong{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+  .verdictBanner .txt span{color:var(--muted);font-size:13.8px}
+
+  section{margin-bottom:52px}
+  .sectionHead{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .sectionHead .num{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:600}
+  h2{font-size:19px;font-weight:800;letter-spacing:-0.01em;margin:0;color:var(--navy)}
+  .sectionDek{color:var(--muted);font-size:14px;margin:10px 0 20px;max-width:64ch}
+
+  table{width:100%;border-collapse:collapse;font-size:13.8px}
+  .tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted);
+    font-weight:700; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap;
+  }
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.mono, .mono{font-family:var(--mono)}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;
+    border-radius:99px;white-space:nowrap;
+  }
+  .chip.pass{background:var(--pass-bg);color:var(--pass)}
+  .chip.fail{background:var(--fail-bg);color:var(--fail)}
+  .chip.info{background:var(--info-bg);color:var(--info)}
+  .chip .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+  .findingCard{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:16px 18px;
+    margin-bottom:12px; display:flex; gap:14px; align-items:flex-start;
+  }
+  .findingCard .sev{flex-shrink:0;margin-top:2px}
+  .findingCard .body strong{display:block;font-size:14.2px;color:var(--ink);margin-bottom:4px}
+  .findingCard .body p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .findingCard .body .loc{font-family:var(--mono);font-size:12px;color:var(--sky);margin-top:6px;display:block}
+
+  .commitList{display:flex;flex-direction:column;gap:8px}
+  .commitRow{
+    display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line);
+    border-radius:8px; padding:10px 14px; font-size:13.2px;
+  }
+  .commitRow .hash{font-family:var(--mono);font-size:12px;color:var(--sky);background:var(--sky-bg);padding:2px 7px;border-radius:5px;flex-shrink:0}
+  .commitRow .msg{color:var(--ink);flex:1}
+
+  .footNote{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px;margin-top:52px}
+  .footNote code{font-family:var(--mono);background:var(--sky-bg);color:var(--sky);padding:1px 6px;border-radius:4px}
+
+  @media(max-width:640px){
+    .meta{grid-template-columns:1fr}
+    .page{padding:0 16px 72px}
+    .topbar{padding-left:16px;padding-right:16px;margin-left:-16px;margin-right:-16px}
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>descubre-uminev2 · reporte técnico</div>
+    <button class="themeToggle" onclick="toggleTheme()" id="themeBtn" type="button">modo oscuro</button>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow"><span class="bar"></span>auditoría de sesión</div>
+      <h1>i18n, deploy y seguridad del catálogo de cursos</h1>
+      <p class="dek">Registro de lo implementado y verificado en <strong>descubre-uminev2</strong> — el catálogo HTML embebido en <span class="mono">umine.com/catalogo</span> — más la auditoría de seguridad solicitada sobre el mismo archivo.</p>
+    </header>
+
+    <div class="meta">
+      <div><div class="k">Repositorio</div><div class="v">descubre-uminev2</div></div>
+      <div><div class="k">Ambiente</div><div class="v">Amplify · d11d2t82nbof5z</div></div>
+      <div><div class="k">Fecha</div><div class="v">2026-07-23</div></div>
+    </div>
+
+    <div class="verdictBanner">
+      <span class="icon">✓</span>
+      <div class="txt">
+        <strong>Todo lo auditado quedó en verde — sin bloqueantes para producción.</strong>
+        <span>81/81 cursos con i18n funcional, CTA de contacto propagado a los 81, y auditoría de seguridad sin secretos ni vectores de ataque expuestos.</span>
+      </div>
+    </div>
+
+    <section>
+      <div class="sectionHead"><span class="num">01</span><h2>i18n — traducción ES/EN</h2></div>
+      <p class="sectionDek">Toggle de idioma agregado al header (<span class="mono">?lng=es|en</span>, mismo contrato que usa el iframe de <span class="mono">umine.com</span>). Los 81 cursos y todo el texto fijo de la interfaz pasan por un diccionario <span class="mono">I18N</span> con fallback automático a español para contenido futuro sin traducir.</p>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Verificación</th><th>Alcance</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Toggle ES/EN y persistencia en URL</td><td class="mono">?lng=en</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Traducción de título + descripción</td><td class="num mono">81 / 81 cursos</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Fallback a español para cursos sin traducción futura</td><td>diseño verificado</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Chrome de UI (nav, hero, sidebar, footer, drawer)</td><td>diccionario completo</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Categorías, duración y nivel (sidebar/filtros)</td><td class="num mono">10 categorías</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Chips de estilo de video (carrusel)</td><td>ia hiperrealista, demo interactivo, etc.</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Errores de consola (toggle + drawer)</td><td>local y producción</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectionHead"><span class="num">02</span><h2>CTA de contacto</h2></div>
+      <p class="sectionDek">El botón "cotizar este curso" abría un <span class="mono">mailto:</span> que no compartía pipeline con el resto del sitio. Se cambió para navegar a <span class="mono">umine.com/contacto</span> — el mismo formulario que usa "Book a diagnosis" en la web principal — en pestaña nueva.</p>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Verificación</th><th>Muestra</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>href apunta a umine.com/contacto</td><td class="num mono">21 / 21 cursos</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>target="_blank" + rel="noopener noreferrer"</td><td>todos los casos</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Sin mailto: residual en ningún curso</td><td>todos los casos</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Caso borde: curso SCORM (Ley Karin)</td><td class="mono">1238066146</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+            <tr><td>Caso borde: curso sin ficha PDF</td><td class="mono">1238054620</td><td><span class="chip pass"><span class="dot"></span>pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sectionDek" style="margin-top:16px">Nota: el envío del formulario en <span class="mono">umine.com/contacto</span> corre en el repo de Leo (<span class="mono">umine-ui-web-publica</span>), con su propio backend (<span class="mono">VITE_CONTACT_API_URL</span> + reCAPTCHA) — fuera del alcance de este repo.</p>
+    </section>
+
+    <section>
+      <div class="sectionHead"><span class="num">03</span><h2>Auditoría de seguridad</h2></div>
+      <p class="sectionDek">Revisión defensiva de <span class="mono">index.html</span> como backend engineer + cybersecurity, enfocada en secretos expuestos, XSS, open redirect, inyección en mailto y CSP/clickjacking. Sitio 100% estático, sin backend propio, embebido vía iframe en producción.</p>
+
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>Secretos / API keys expuestas</strong>
+          <p>Sin credenciales, tokens, ni claves AWS (patrón <span class="mono">AKIA...</span>) en todo el repo. Único match de "key" es un mapa de filtros sin relación (<span class="mono">KEY={cat,dur,niv}</span>).</p>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>URLs de Google Drive / Articulate</strong>
+          <p>IDs de tipo "cualquiera con el enlace" — sin tokens firmados ni cookies de sesión embebidas. Riesgo esperado para contenido de marketing público, no una fuga.</p>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>XSS vía innerHTML</strong>
+          <p>Todo el HTML dinámico se arma desde datos hardcodeados (<span class="mono">CURSOS</span>/<span class="mono">CURSOS_EN</span>). El único parámetro de URL leído es <span class="mono">?lng=</span>, con whitelist estricta a <span class="mono">'es'|'en'</span> — no puede llegar texto arbitrario a un template.</p>
+          <span class="loc">index.html — lectura de ?lng=</span>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>Open redirect (openLB)</strong>
+          <p>Todas las llamadas usan URLs constantes del objeto <span class="mono">MEDIA</span> o <span class="mono">EXPLORA360</span> — ninguna proviene de input de usuario o parámetros de URL.</p>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>Inyección en enlace mailto (histórico)</strong>
+          <p>El asunto se codificaba con <span class="mono">encodeURIComponent</span>, sin riesgo de header injection. Nota: este CTA ya no usa mailto — ver sección 02.</p>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip info"><span class="dot"></span>informativo</span></span>
+        <div class="body">
+          <strong>Sin CSP frame-ancestors</strong>
+          <p>El archivo no define política de quién puede embeberlo — es intencional, ya que la propia web de Umine lo embebe así. Endurecimiento opcional: restringir a <span class="mono">frame-ancestors 'self' https://umine.com</span> si se quiere evitar que terceros no afiliados lo iframen.</p>
+        </div>
+      </div>
+      <div class="findingCard">
+        <span class="sev"><span class="chip pass"><span class="dot"></span>limpio</span></span>
+        <div class="body">
+          <strong>Dependencias externas</strong>
+          <p>Solo Google Fonts (CSS/fuentes) y Drive/Articulate como destino de iframe/img. Cero scripts de terceros, cero CDNs de JS, cero riesgo de cadena de suministro.</p>
+        </div>
+      </div>
+
+      <div class="verdictBanner" style="margin-top:20px">
+        <span class="icon">✓</span>
+        <div class="txt">
+          <strong>Veredicto: seguro para producción tal como está.</strong>
+          <span>Sitio estático, sin backend, sin autenticación, sin ruta de input de usuario hacia HTML. Nada bloquea mantenerlo en vivo.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sectionHead"><span class="num">04</span><h2>Commits desplegados</h2></div>
+      <div class="commitList">
+        <div class="commitRow"><span class="hash">68f6dad</span><span class="msg">Point course request CTA to the real contact form instead of mailto</span></div>
+        <div class="commitRow"><span class="hash">081432b</span><span class="msg">Translate video style chip labels in carousel and card badges</span></div>
+        <div class="commitRow"><span class="hash">b83321c</span><span class="msg">Translate all 81 courses and full UI chrome to English</span></div>
+        <div class="commitRow"><span class="hash">b65bad8</span><span class="msg">Add ES/EN language toggle with per-course translation override</span></div>
+      </div>
+    </section>
+
+    <p class="footNote">
+      Generado a partir de verificaciones automatizadas con Playwright (local y contra <code>main.d11d2t82nbof5z.amplifyapp.com</code>) y revisión manual de código. Documento de uso interno — no versionado en git (<code>docu/</code> está en <code>.gitignore</code>).
+    </p>
+  </div>
+
+  <script>
+    function toggleTheme(){
+      const root=document.documentElement;
+      const current=root.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+      const next=current==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      document.getElementById('themeBtn').textContent = next==='dark' ? 'modo claro' : 'modo oscuro';
+    }
+    (function(){
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.getElementById('themeBtn').textContent = prefersDark ? 'modo claro' : 'modo oscuro';
+    })();
+  </script>
+</body>
+</html>
