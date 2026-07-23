@@ -369,16 +369,16 @@ const CATS = {
   tablet:{label:'cursos con tablet',short:'con tablet',icon:'tablet_mac',color:'#575ea0'},
 };
 const MEDIA = {
-  1238084235:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', drive:'13vo_h2dj9JawVrj4Yosbnx6aOCk1SXv1', style:'ia hiperrealista'},
-  __podcast:{native:'videos/ia_podcast.mp4', poster:'videos/posters/ia_podcast.jpg', drive:'1FpVvArE7hr46WN4iOT-qWsCEDWUQNn5J', style:'ia hiperrealista · podcast', linkTo:1238084235, title:'IA en acción — entrevista podcast'},
-  1238084577:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', style:'ia hiperrealista'},
-  1238043891:{native:'videos/intro_comunicacion.mp4', poster:'videos/posters/intro_comunicacion.jpg', style:'realización umine'},
-  1238060887:{native:'videos/intro_excel.mp4', poster:'videos/posters/intro_excel.jpg', style:'realización umine'},
-  1238087803:{native:'videos/superpoderes.mp4', poster:'videos/posters/superpoderes.jpg', drive:'1LuzCYAnUjwXD_iwNsPsfiEmMSfUbZILZ', style:'ia animada · superpoderes'},
-  1238087083:{native:'videos/pixar.mp4', poster:'videos/posters/pixar.jpg', drive:'1Wck1GclA30ebDyKFDruO_P2745-78sZ6', style:'ia animada · estilo pixar'},
-  1238086192:{native:'videos/stopmotion.mp4', poster:'videos/posters/stopmotion.jpg', drive:'15vh37FRLS7qtF4QGQBqBCELO3gg9_vci', style:'ia animada · stop-motion'},
-  1238066146:{scorm:'https://360.articulate.com/review/content/d81e0208-0d95-44b2-857f-bad49cdeebd4/review', style:'demo interactivo'},
-  __teaser:{native:'videos/teaser.mp4', poster:'videos/posters/teaser.jpg', style:'teaser umine', linkTo:1238042809, title:'IA e innovación — teaser umine'},
+  1238084235:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', drive:'13vo_h2dj9JawVrj4Yosbnx6aOCk1SXv1', style:'mediaStyleHiper'},
+  __podcast:{native:'videos/ia_podcast.mp4', poster:'videos/posters/ia_podcast.jpg', drive:'1FpVvArE7hr46WN4iOT-qWsCEDWUQNn5J', style:'mediaStyleHiperPodcast', linkTo:1238084235, title:'mediaTitlePodcast'},
+  1238084577:{native:'videos/ia_hiper.mp4', poster:'videos/posters/ia_hiper.jpg', style:'mediaStyleHiper'},
+  1238043891:{native:'videos/intro_comunicacion.mp4', poster:'videos/posters/intro_comunicacion.jpg', style:'mediaStyleUmine'},
+  1238060887:{native:'videos/intro_excel.mp4', poster:'videos/posters/intro_excel.jpg', style:'mediaStyleUmine'},
+  1238087803:{native:'videos/superpoderes.mp4', poster:'videos/posters/superpoderes.jpg', drive:'1LuzCYAnUjwXD_iwNsPsfiEmMSfUbZILZ', style:'mediaStyleSuperpoderes'},
+  1238087083:{native:'videos/pixar.mp4', poster:'videos/posters/pixar.jpg', drive:'1Wck1GclA30ebDyKFDruO_P2745-78sZ6', style:'mediaStylePixar'},
+  1238086192:{native:'videos/stopmotion.mp4', poster:'videos/posters/stopmotion.jpg', drive:'15vh37FRLS7qtF4QGQBqBCELO3gg9_vci', style:'mediaStyleStopmotion'},
+  1238066146:{scorm:'https://360.articulate.com/review/content/d81e0208-0d95-44b2-857f-bad49cdeebd4/review', style:'mediaStyleInteractive'},
+  __teaser:{native:'videos/teaser.mp4', poster:'videos/posters/teaser.jpg', style:'mediaStyleTeaser', linkTo:1238042809, title:'mediaTitleTeaser'},
 };
 const EXPLORA360='https://360.articulate.com/review/content/1f02b77a-b1da-4c14-baae-650ba63ed18d/review';
 const driveThumb=(id,w=800)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
@@ -423,6 +423,11 @@ const I18N={
     railLive:'en vivo',railViewOriginal:'ver original',railViewExperience:'ver experiencia',
     railExplora360:'explora 360°',railScormInteractive:'scorm interactivo',rail360Experience:'experiencia 360',
     demoBanner:'vista previa del catálogo · contenido audiovisual <b>real</b> producido en estudio umine · maqueta de demostración',
+    mediaStyleHiper:'ia hiperrealista',mediaStyleHiperPodcast:'ia hiperrealista · podcast',
+    mediaStyleUmine:'realización umine',mediaStyleSuperpoderes:'ia animada · superpoderes',
+    mediaStylePixar:'ia animada · estilo pixar',mediaStyleStopmotion:'ia animada · stop-motion',
+    mediaStyleInteractive:'demo interactivo',mediaStyleTeaser:'teaser umine',
+    mediaTitlePodcast:'IA en acción — entrevista podcast',mediaTitleTeaser:'IA e innovación — teaser umine',
   },
   en:{
     searchPlaceholder:'search course…',previewReal:'real preview',coursesFound:'courses found',
@@ -458,6 +463,11 @@ const I18N={
     railLive:'live',railViewOriginal:'view original',railViewExperience:'view experience',
     railExplora360:'explore 360°',railScormInteractive:'interactive scorm',rail360Experience:'360 experience',
     demoBanner:'catalog preview · <b>real</b> video content produced at umine studio · demo mockup',
+    mediaStyleHiper:'hyperrealistic AI',mediaStyleHiperPodcast:'hyperrealistic AI · podcast',
+    mediaStyleUmine:'umine production',mediaStyleSuperpoderes:'animated AI · superpowers',
+    mediaStylePixar:'animated AI · pixar style',mediaStyleStopmotion:'animated AI · stop-motion',
+    mediaStyleInteractive:'interactive demo',mediaStyleTeaser:'umine teaser',
+    mediaTitlePodcast:'AI in Action — podcast interview',mediaTitleTeaser:'AI & Innovation — umine teaser',
   },
 };
 function tt(key){return I18N[LNG][key];}
@@ -638,11 +648,11 @@ function buildRail(){
     const isScorm=!!m.scorm,cat=CATS[c.categoria],target=isScorm?m.scorm:driveEmbed(m.drive);
     const own=!!m.native;
     const src=own?m.native:PREVIEW_POOL[pi++%PREVIEW_POOL.length], pos=own?m.poster:posterOf(src);
-    const act=own?`openDrawer(${c.codigo})`:`openLB('${target}','${c.title.replace(/'/g,'')}')`;
+    const act=own?`openDrawer(${c.codigo})`:`openLB('${target}','${tCurso(c,'title').replace(/'/g,'')}')`;
     return `<div class="ftile${own?'':' recycled'}" role="button" tabindex="0" onclick="${act}" onkeydown="if(event.key==='Enter')${act}">
       ${brandArt(cat)}<img src="${pos}" loading="lazy" alt=""/>${tileVideo(src,pos)}${own?muteBtn():''}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
-      <span class="stylechip ${isScorm?'sky':''}"><span class="material-icons-round" style="font-size:13px">${isScorm?'touch_app':'movie'}</span>${m.style}</span>
+      <span class="stylechip ${isScorm?'sky':''}"><span class="material-icons-round" style="font-size:13px">${isScorm?'touch_app':'movie'}</span>${tt(m.style)}</span>
       <span class="live">${own?`<span class="dot"></span>${tt('railLive')}`:`<span class="material-icons-round" style="font-size:12px">${isScorm?'open_in_new':'play_circle'}</span>${isScorm?tt('railViewExperience'):tt('railViewOriginal')}`}</span>
       <div class="fplay"><span class="material-icons-round">${isScorm?'open_in_new':'play_arrow'}</span></div>
       <div class="ftxt"><small>${catShort(c.categoria)}</small><h3 class="nolow">${tCurso(c,'title')}</h3></div></div>`;
@@ -653,10 +663,10 @@ function buildRail(){
     return `<div class="ftile" role="button" tabindex="0" onclick="openDrawer(${item.linkTo})" onkeydown="if(event.key==='Enter')openDrawer(${item.linkTo})">
       ${brandArt(cat)}<img src="${item.poster}" loading="lazy" alt=""/>${tileVideo(item.native,item.poster)}${muteBtn()}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
-      <span class="stylechip"><span class="material-icons-round" style="font-size:13px">${icon}</span>${item.style}</span>
+      <span class="stylechip"><span class="material-icons-round" style="font-size:13px">${icon}</span>${tt(item.style)}</span>
       <span class="live"><span class="dot"></span>${tt('railLive')}</span>
       <div class="fplay"><span class="material-icons-round">play_arrow</span></div>
-      <div class="ftxt"><small>${catShort(linked.categoria)}</small><h3 class="nolow">${item.title}</h3></div></div>`;
+      <div class="ftxt"><small>${catShort(linked.categoria)}</small><h3 class="nolow">${tt(item.title)}</h3></div></div>`;
   }
   html+=extraTile(MEDIA.__podcast,'podcasts');
   html+=extraTile(MEDIA.__teaser,'auto_awesome');
@@ -859,20 +869,20 @@ function openDrawer(cod){
   document.getElementById('dbody').innerHTML=`
     <div class="badges"><span class="bdg sky"><span class="material-icons-round" style="font-size:13px">cast</span>${tt('badgeElearning')}</span>
       <span class="bdg kiwi"><span class="material-icons-round" style="font-size:13px">verified</span>${tt('badgeImputable')}</span>
-      ${m?`<span class="bdg lemon"><span class="material-icons-round" style="font-size:13px">auto_awesome</span>${m.style}</span>`:''}</div>
+      ${m?`<span class="bdg lemon"><span class="material-icons-round" style="font-size:13px">auto_awesome</span>${tt(m.style)}</span>`:''}</div>
     <div class="dsect"><h4><span class="material-icons-round">my_location</span>${tt('objective')}</h4><p>${tCurso(c,'description')}</p></div>
     <div class="g3">
       <div class="stat"><div class="ic"><span class="material-icons-round">schedule</span></div><b>${c.horas} h</b><span>${tt('statHours')}</span></div>
       <div class="stat"><div class="ic"><span class="material-icons-round">event_available</span></div><b>≈ ${semanas(c.horas)} sem</b><span>${tt('statWeeks')}</span></div>
       <div class="stat"><div class="ic"><span class="material-icons-round">payments</span></div><b>${money(c.imputable)}</b><span>${tt('statImputable')}</span></div></div>
     <p class="finePrint">${tt('finePrint')}${nivLabel(c.nivel)}.</p>
-    ${nativeBig?`<button class="interbtn" onclick="openLBVideo('${m.native}','${m.poster}','${c.title.replace(/'/g,'')}')">
+    ${nativeBig?`<button class="interbtn" onclick="openLBVideo('${m.native}','${m.poster}','${tCurso(c,'title').replace(/'/g,'')}')">
         <span class="ic"><span class="material-icons-round">fullscreen</span></span>
-        <span><b>${tt('fullscreenBtn')}</b><span>${m.style}</span></span>
+        <span><b>${tt('fullscreenBtn')}</b><span>${tt(m.style)}</span></span>
         <span class="material-icons-round arr">arrow_forward</span></button>`:''}
-    ${interactive?`<button class="interbtn" onclick="openLB('${m.scorm?m.scorm:driveEmbed(m.drive)}','${c.title.replace(/'/g,'')}')">
+    ${interactive?`<button class="interbtn" onclick="openLB('${m.scorm?m.scorm:driveEmbed(m.drive)}','${tCurso(c,'title').replace(/'/g,'')}')">
         <span class="ic"><span class="material-icons-round">${m.scorm?'touch_app':'play_arrow'}</span></span>
-        <span><b>${m.scorm?tt('interactiveBtnScorm'):tt('interactiveBtnClip')}</b><span>${m.style}</span></span>
+        <span><b>${m.scorm?tt('interactiveBtnScorm'):tt('interactiveBtnClip')}</b><span>${tt(m.style)}</span></span>
         <span class="material-icons-round arr">arrow_forward</span></button>`:''}
     <div class="dsect"><h4><span class="material-icons-round">movie_filter</span>${tt('whyFinishTitle')}</h4>
       <p>${m?(m.native?tt('whyFinishNative'):(m.scorm?tt('whyFinishScorm'):tt('whyFinishDrive'))):tt('whyFinishDefault')}</p></div>`;
