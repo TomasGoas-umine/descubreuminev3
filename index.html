@@ -348,7 +348,7 @@
     </div>
     <div class="dbody thin" id="dbody"></div>
     <div class="dfoot">
-      <a class="cta y" id="ctaMail"><span class="material-icons-round">send</span><span id="ctaQuoteTxt">cotizar este curso</span></a>
+      <a class="cta y" id="ctaMail" target="_blank" rel="noopener noreferrer"><span class="material-icons-round">send</span><span id="ctaQuoteTxt">cotizar este curso</span></a>
       <a class="cta o" id="ctaPdf" href="#" target="_blank" rel="noopener noreferrer" title="ver ficha pdf" aria-label="ver ficha pdf"><span class="material-icons-round">description</span></a>
     </div>
   </aside>
@@ -857,7 +857,7 @@ function openDrawer(cod){
   else if(m&&m.scorm){document.getElementById('dplay').classList.remove('hide');}
   document.getElementById('dKick').textContent=catShort(c.categoria)+' · sence';
   document.getElementById('dTitle').textContent=tCurso(c,'title');
-  document.getElementById('ctaMail').href='mailto:ventas@umine.com?subject='+encodeURIComponent('cotización curso: '+c.title+' — mi empresa');
+  document.getElementById('ctaMail').href='https://umine.com/contacto';
   const ctaPdf=document.getElementById('ctaPdf');
   if(c.pdf){ctaPdf.href=c.pdf;ctaPdf.classList.remove('disabled');ctaPdf.removeAttribute('aria-disabled');}
   else{ctaPdf.href='#';ctaPdf.classList.add('disabled');ctaPdf.setAttribute('aria-disabled','true');}
