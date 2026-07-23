@@ -249,12 +249,12 @@
 </style>
 </head>
 <body>
-  <div class="demo">vista previa del catálogo · contenido audiovisual <b>real</b> producido en estudio umine · maqueta de demostración</div>
+  <div class="demo" id="demoBanner">vista previa del catálogo · contenido audiovisual <b>real</b> producido en estudio umine · maqueta de demostración</div>
 
   <header>
     <div class="hwrap">
       <a class="logo" href="#">um<span class="i">i</span>ne</a>
-      <nav class="nav"><a href="#cursos">catálogo</a><a href="#nuevo">nuevo estándar</a></nav>
+      <nav class="nav"><a href="#cursos" id="navCatalogo">catálogo</a><a href="#nuevo" id="navNuevo">nuevo estándar</a></nav>
       <div class="hspace"></div>
       <label class="hsearchmini"><span class="material-icons-round">search</span><input id="qh" placeholder="buscar curso…"/></label>
       <div class="langsw" id="langsw" role="group" aria-label="idioma">
@@ -271,12 +271,12 @@
     </svg>
     <div class="hwin">
       <div class="hcol">
-        <div class="kicker"><span class="ln"></span>para empresas · imputable sence · catálogo 2026</div>
-        <h1 class="htitle">cursos que se <em>viven</em> antes de empezar.</h1>
-        <p class="hsub">capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.</p>
+        <div class="kicker"><span class="ln"></span><span id="heroKicker">para empresas · imputable sence · catálogo 2026</span></div>
+        <h1 class="htitle"><span id="heroTitlePre">cursos que se </span><em id="heroTitleEm">viven</em><span id="heroTitlePost"> antes de empezar.</span></h1>
+        <p class="hsub" id="heroSub">capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.</p>
         <div class="hseals">
-          <span class="seal"><span class="material-icons-round">verified</span>organismo registrado sence</span>
-          <span class="seal"><span class="material-icons-round">movie</span>producido en estudio umine</span>
+          <span class="seal" id="sealSence"><span class="material-icons-round">verified</span>organismo registrado sence</span>
+          <span class="seal" id="sealStudio"><span class="material-icons-round">movie</span>producido en estudio umine</span>
         </div>
       </div>
       <div class="hcol">
@@ -297,10 +297,10 @@
     <div class="sechead">
       <div class="sectitle">
         <svg width="36" height="22" viewBox="0 0 36 22" fill="none"><path d="M2 18 C 10 18 12 6 20 6 S 32 10 34 4" stroke="#ffd322" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="6" r="4.5" fill="#00b3e7"/></svg>
-        <div><h2>nuevo estándar <b>audiovisual.</b></h2><p>ia hiperrealista, animación de autor y experiencias interactivas — contenido propio de umine.</p></div>
+        <div><h2><span id="railTitlePre">nuevo estándar </span><b id="railTitleB">audiovisual.</b></h2><p id="railSub">ia hiperrealista, animación de autor y experiencias interactivas — contenido propio de umine.</p></div>
       </div>
       <div class="railnav">
-        <span>desliza</span>
+        <span id="railSlideTxt">desliza</span>
         <button class="railbtn" id="railPrev" aria-label="anterior" type="button"><span class="material-icons-round">chevron_left</span></button>
         <button class="railbtn" id="railNext" aria-label="siguiente" type="button"><span class="material-icons-round">chevron_right</span></button>
       </div>
@@ -315,10 +315,10 @@
       <main>
         <div class="catbar">
           <div>
-            <h2>catálogo de formación <b>2026</b></h2>
+            <h2><span id="catalogTitlePre">catálogo de formación </span><b id="catalogTitleB">2026</b></h2>
             <p><b id="cN">81</b> <span id="cLabel">cursos encontrados</span></p>
           </div>
-          <button class="filtbtn" onclick="toggleSidebar(true)"><span class="material-icons-round">tune</span>filtros</button>
+          <button class="filtbtn" onclick="toggleSidebar(true)"><span class="material-icons-round">tune</span><span id="filtBtnTxt">filtros</span></button>
         </div>
         <div class="grid" id="grid"></div>
       </main>
@@ -327,15 +327,15 @@
 
   <footer>
     <div class="fwin">
-      <div class="motto">desarrollamos la habilidad, <span>potenciamos el talento</span></div>
-      <div class="right"><span class="material-icons-round" style="font-size:16px;color:var(--kiwi)">verified</span>organismo técnico registrado sence · umine 2026</div>
+      <div class="motto"><span id="footerMotto1">desarrollamos la habilidad, </span><span id="footerMotto2">potenciamos el talento</span></div>
+      <div class="right" id="footerRight"><span class="material-icons-round" style="font-size:16px;color:var(--kiwi)">verified</span>organismo técnico registrado sence · umine 2026</div>
     </div>
   </footer>
 
   <div class="scrim" id="scrim" onclick="closeDrawer();toggleSidebar(false)"></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="ficha de curso">
     <div class="dhero" id="dhero">
-      <button class="dclose" onclick="closeDrawer()" aria-label="cerrar"><span class="material-icons-round">close</span></button>
+      <button class="dclose" id="dclose" onclick="closeDrawer()" aria-label="cerrar"><span class="material-icons-round">close</span></button>
       <a class="dlogo" href="#">um<span class="i">i</span>ne</a>
       <div class="dbg" id="dbrand"></div>
       <img class="dbg" id="dimg" alt="" style="display:none" />
@@ -348,12 +348,12 @@
     </div>
     <div class="dbody thin" id="dbody"></div>
     <div class="dfoot">
-      <a class="cta y" id="ctaMail"><span class="material-icons-round">send</span>cotizar este curso</a>
+      <a class="cta y" id="ctaMail"><span class="material-icons-round">send</span><span id="ctaQuoteTxt">cotizar este curso</span></a>
       <a class="cta o" id="ctaPdf" href="#" target="_blank" rel="noopener noreferrer" title="ver ficha pdf" aria-label="ver ficha pdf"><span class="material-icons-round">description</span></a>
     </div>
   </aside>
 
-  <div class="lb" id="lb"><div class="lbinner" id="lbinner"><span class="lbcap" id="lbcap"></span><button class="lbclose" onclick="closeLB()"><span class="material-icons-round" style="font-size:16px">close</span>cerrar</button></div></div>
+  <div class="lb" id="lb"><div class="lbinner" id="lbinner"><span class="lbcap" id="lbcap"></span><button class="lbclose" onclick="closeLB()"><span class="material-icons-round" style="font-size:16px">close</span><span id="lbCloseTxt">cerrar</span></button></div></div>
 
 <script>
 const CATS = {
@@ -387,22 +387,218 @@ const driveEmbed=id=>`https://drive.google.com/file/d/${id}/preview`;
 const DUR=[{id:'0-50',label:'0 – 50 horas',f:h=>h<=50},{id:'51-100',label:'51 – 100 horas',f:h=>h>=51&&h<=100},{id:'101-150',label:'101 – 150 horas',f:h=>h>=101&&h<=150},{id:'150+',label:'más de 150 horas',f:h=>h>150}];
 const NIV=[{id:'básico',label:'básico'},{id:'intermedio',label:'intermedio'},{id:'avanzado',label:'avanzado'}];
 
-/* ---- i18n: prueba — UI fija por diccionario, datos de curso por override EN puntual ---- */
+/* ---- i18n: UI fija por diccionario, datos de curso por override EN puntual ---- */
 const I18N={
-  es:{searchPlaceholder:'buscar curso…',previewReal:'vista previa real',coursesFound:'cursos encontrados'},
-  en:{searchPlaceholder:'search course…',previewReal:'real preview',coursesFound:'courses found'},
+  es:{
+    searchPlaceholder:'buscar curso…',previewReal:'vista previa real',coursesFound:'cursos encontrados',
+    navCatalogo:'catálogo',navNuevo:'nuevo estándar',
+    heroKicker:'para empresas · imputable sence · catálogo 2026',
+    heroTitlePre:'cursos que se ',heroTitleEm:'viven',heroTitlePost:' antes de empezar.',
+    heroSub:'capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.',
+    sealSence:'organismo registrado sence',sealStudio:'producido en estudio umine',
+    railTitlePre:'nuevo estándar ',railTitleB:'audiovisual.',
+    railSub:'ia hiperrealista, animación de autor y experiencias interactivas — contenido propio de umine.',
+    railSlide:'desliza',railPrev:'anterior',railNext:'siguiente',
+    catalogTitlePre:'catálogo de formación ',catalogTitleB:'2026',
+    filtBtn:'filtros',
+    sbTitle:'filtros',sbClear:'limpiar',sbArea:'área temática',sbDuration:'duración',sbLevel:'nivel',
+    emptyMsg:'no hay cursos con esos filtros',
+    newPill:'nuevo',mediaNative:'vista previa real',mediaDrive:'video',mediaScorm:'interactivo',
+    hours:'h',weeksApprox:'≈',imputableSence:'imputable sence',
+    footerMotto1:'desarrollamos la habilidad, ',footerMotto2:'potenciamos el talento',
+    footerRight:'organismo técnico registrado sence · umine 2026',
+    drawerAriaLabel:'ficha de curso',drawerClose:'cerrar',drawerPlay:'reproducir',
+    ctaQuote:'cotizar este curso',ctaPdf:'ver ficha pdf',
+    badgeElearning:'e-learning autogestionado',badgeImputable:'imputable sence',
+    objective:'lo que tu equipo logra',statHours:'duración',statWeeks:'estimado',statImputable:'imputable',
+    finePrint:'franquicia tributaria sence — sujeto a tope legal por trabajador. nivel: ',
+    fullscreenBtn:'ver en pantalla completa, con sonido',
+    interactiveBtnScorm:'abrir demo interactivo',interactiveBtnClip:'ver clip en pantalla completa',
+    whyFinishTitle:'por qué se termina',
+    whyFinishNative:'esto es contenido real del curso. el mismo nivel de producción que mantiene a tus colaboradores viendo hasta el final.',
+    whyFinishScorm:'incluye una experiencia interactiva (scorm) que tu equipo recorre dentro del curso.',
+    whyFinishDrive:'video del nuevo estándar audiovisual umine. reprodúcelo en pantalla completa.',
+    whyFinishDefault:'producción audiovisual de estudio umine en cada módulo: el estándar que sube la finalización.',
+    lbClose:'cerrar',
+    railLive:'en vivo',railViewOriginal:'ver original',railViewExperience:'ver experiencia',
+    railExplora360:'explora 360°',railScormInteractive:'scorm interactivo',rail360Experience:'experiencia 360',
+    demoBanner:'vista previa del catálogo · contenido audiovisual <b>real</b> producido en estudio umine · maqueta de demostración',
+  },
+  en:{
+    searchPlaceholder:'search course…',previewReal:'real preview',coursesFound:'courses found',
+    navCatalogo:'catalog',navNuevo:'new standard',
+    heroKicker:'for businesses · SENCE-eligible · 2026 catalog',
+    heroTitlePre:'courses you ',heroTitleEm:'live',heroTitlePost:' before you start.',
+    heroSub:'SENCE tax-franchise-eligible e-learning, with in-house video production your teams actually watch.',
+    sealSence:'registered SENCE training provider',sealStudio:'produced at umine studio',
+    railTitlePre:'new ',railTitleB:'audiovisual standard.',
+    railSub:'hyperrealistic AI, original animation, and interactive experiences — produced in-house by umine.',
+    railSlide:'swipe',railPrev:'previous',railNext:'next',
+    catalogTitlePre:'2026 training ',catalogTitleB:'catalog',
+    filtBtn:'filters',
+    sbTitle:'filters',sbClear:'clear',sbArea:'subject area',sbDuration:'duration',sbLevel:'level',
+    emptyMsg:'no courses match these filters',
+    newPill:'new',mediaNative:'real preview',mediaDrive:'video',mediaScorm:'interactive',
+    hours:'h',weeksApprox:'≈',imputableSence:'SENCE-eligible',
+    footerMotto1:'we develop the skill, ',footerMotto2:'we empower the talent',
+    footerRight:'registered SENCE training provider · umine 2026',
+    drawerAriaLabel:'course sheet',drawerClose:'close',drawerPlay:'play',
+    ctaQuote:'request this course',ctaPdf:'view PDF sheet',
+    badgeElearning:'self-paced e-learning',badgeImputable:'SENCE-eligible',
+    objective:'what your team achieves',statHours:'duration',statWeeks:'estimated',statImputable:'eligible value',
+    finePrint:'SENCE tax franchise — subject to legal cap per worker. level: ',
+    fullscreenBtn:'watch fullscreen, with sound',
+    interactiveBtnScorm:'open interactive demo',interactiveBtnClip:'watch clip fullscreen',
+    whyFinishTitle:'why it gets finished',
+    whyFinishNative:'this is real course content. the same production quality that keeps your team watching to the end.',
+    whyFinishScorm:'includes an interactive (scorm) experience your team goes through within the course.',
+    whyFinishDrive:"umine's new audiovisual standard on video. play it fullscreen.",
+    whyFinishDefault:"in-house umine studio production in every module: the standard that raises completion rates.",
+    lbClose:'close',
+    railLive:'live',railViewOriginal:'view original',railViewExperience:'view experience',
+    railExplora360:'explore 360°',railScormInteractive:'interactive scorm',rail360Experience:'360 experience',
+    demoBanner:'catalog preview · <b>real</b> video content produced at umine studio · demo mockup',
+  },
 };
-// prueba: solo el curso 1238084577 tiene override EN por ahora. Si el curso no tiene entrada acá, se muestra en ES (fallback).
+function tt(key){return I18N[LNG][key];}
+// Traducción de las 81 fichas (título/descripción). Cursos nuevos que no tengan entrada acá se muestran en ES (fallback) hasta que se les agregue la suya.
 const CURSOS_EN={
+  1238031214:{title:'Accounting for Non-Specialists', description:'Accounting and the key elements of recording financial transactions.'},
+  1238031632:{title:'Professional Grammar', description:'Spelling, punctuation, and writing rules for clear, effective, formal writing in the workplace.'},
+  1238031731:{title:'Protection for Healthcare Workers (Regulation 28)', description:'Enables handling of aggression situations in healthcare settings.'},
+  1238032260:{title:'Workplace Conflict Resolution', description:'Core knowledge on communication in relation to conflict.'},
+  1238032261:{title:'Workplace Adaptability Skills', description:'Know how to navigate frequent change.'},
+  1238032680:{title:'Patient Transport and Transfer', description:'Core criteria for patient transfer, whether in-hospital, ground, or air transport.'},
+  1238033067:{title:'Fire Extinguisher Handling', description:'Essentials of current legal regulations on handling and using fire extinguishers.'},
+  1238033781:{title:'Habits for Healthy Eating', description:'Knowledge of the nutritional requirements needed for a healthy diet.'},
+  1238037710:{title:'Basic Project Planning and Management', description:'A broad look at what this discipline involves.'},
+  1238037712:{title:'Preventing Workplace Burnout', description:'Highly useful tools to prevent burnout.'},
+  1238039261:{title:'Landscaping and Gardening', description:'Tools to get started in landscaping and gardening ventures.'},
+  1238039871:{title:'Forklift Operation', description:'Essentials for working with and operating a forklift.'},
+  1238039872:{title:'Bakery and Pastry', description:'Essential tools for working in bakery and pastry-making.'},
+  1238040769:{title:'Workplace Public Speaking', description:'Tools needed to speak in public in professional settings.'},
+  1238041287:{title:'Introduction to Power BI', description:'Tools to get started with Power BI.'},
+  1238041502:{title:'Mathematical Problem Solving', description:'Tools needed to identify and solve different mathematical operations.'},
+  1238041573:{title:'Urban Garden Recycling and Design', description:'Applying basic concepts related to urban gardens.'},
+  1238041579:{title:'Workplace First Aid', description:'Tools needed to assist workers in an emergency.'},
+  1238041924:{title:'Intermediate Power BI', description:'The intermediate-level Power BI course unlocks more advanced knowledge.'},
+  1238042159:{title:'Basic Pattern Cutting and Sewing', description:'Essentials to get started in the world of sewing.'},
+  1238042764:{title:'Project Management', description:'For those looking to sharpen their project management skills.'},
+  1238042808:{title:'Recruitment and Job Interviews', description:'Steps to properly prepare for and conduct a selection interview.'},
+  1238042809:{title:'Data Analysis for Decision-Making', description:'Basic concepts and stages of the data analysis process.'},
+  1238042912:{title:'Design Thinking', description:'Understanding the steps required to apply this methodology.'},
+  1238042913:{title:'Microsoft 365', description:'Work with the world\'s most-used programs using Microsoft 365.'},
+  1238043082:{title:'Basic Portuguese', description:'Build core competencies in workplace Portuguese.'},
+  1238043891:{title:'Effective Workplace Communication', description:'Essential for business and any professional setting.'},
+  1238044575:{title:'Women\'s Leadership', description:'Strengthen your skills and drive change.'},
+  1238044802:{title:'Teamwork', description:'This course gives you the tools to guide your team.'},
+  1238044804:{title:'Balancing Work and Personal Life', description:'Tools and tips needed to balance both areas of life.'},
+  1238044805:{title:'Sales Management', description:'Essentials on what it takes to lead a sales team.'},
+  1238044827:{title:'Advanced Power BI', description:'A deeper understanding of this powerful business intelligence tool.'},
+  1238045251:{title:'Basic English (A2)', description:'Build the core competencies for workplace English.'},
+  1238045252:{title:'Intermediate English (B1)', description:'For those who have mastered basic English concepts.'},
+  1238045253:{title:'Advanced English (B2)', description:'For those who already have a solid foundation in the language.'},
+  1238046039:{title:'Sales Channels (Omnichannel)', description:'How to define roles, channels, and use measurement tools to apply an omnichannel strategy.'},
+  1238046305:{title:'Cross-Cutting Skills', description:'A range of soft skills required for effective communication.'},
+  1238046563:{title:'Supply Management', description:'Planning techniques and processes for sourcing products and materials.'},
+  1238046658:{title:'Creativity and Innovation', description:'Understand and apply creative ideas for optimization, innovation, and problem-solving.'},
+  1238052236:{title:'Effective Retail Management', description:'Tools for product positioning, marketing, and merchandising strategies.'},
+  1238052580:{title:'Retail Risk Prevention', description:'Skills needed to maintain a safe, healthy work environment.'},
+  1238053786:{title:'Organizational Change Management Techniques', description:'Discover how to develop powerful visions, communicate them, and manage implementation successfully.'},
+  1238053839:{title:'Service Excellence', description:'Tools to measure and improve your customer service and implement excellence strategies.'},
+  1238054583:{title:'Workplace Inclusion for People with Disabilities', description:'Essential tools to lead the shift toward workplace inclusion.'},
+  1238054590:{title:'Crime Prevention', description:'Tools needed to ensure an ethical, legal corporate environment.'},
+  1238054594:{title:'Personal Finance', description:'Tools to understand and take control of your financial life.'},
+  1238054620:{title:'Diversity and Workplace Inclusion', description:'Discover how embracing diversity drives innovation and success at work.'},
+  1238054635:{title:'Occupational Health', description:'Training in vital occupational health and self-care strategies for your workplace.'},
+  1238055317:{title:'Sales Management + Tablet', description:'Essentials on what it takes to lead a sales team. Includes tablet.'},
+  1238055318:{title:'Basic English (A2) + Tablet', description:'Build the core competencies for workplace English. Includes tablet.'},
+  1238055319:{title:'Introduction to Power BI + Tablet', description:'Tools to get started with Power BI. Includes tablet.'},
+  1238055726:{title:'Workplace Wellbeing', description:'Tools to create a healthier, more balanced work environment.'},
+  1238055729:{title:'Measuring and Setting OKRs, KPIs, and Giving Feedback', description:'Strengthen your ability to apply these methodologies in organizational management.'},
+  1238055816:{title:'Customer Service', description:'Tools to deliver outstanding service in your workplace.'},
+  1238056755:{title:'Storytelling in Consultative Selling', description:'Tools to strengthen your skills, from fundamentals to practical application.'},
+  1238056889:{title:'Beating Procrastination and Boosting Productivity', description:'Discover the keys to overcoming procrastination and maximizing your work performance.'},
+  1238057002:{title:'Effective Meetings and Presentations', description:'Tools for preparing and running meetings and presentations.'},
+  1238057301:{title:'Enterprise Risk Management', description:'Skills to identify, assess, and manage risk in any work environment.'},
+  1238057511:{title:'ISO 9001:2015 Quality Management', description:'Skills to implement and maintain a quality management system under the ISO 9001:2015 standard.'},
+  1238057720:{title:'Basic Excel', description:'Master basic Excel: from the interface to essential formulas.'},
+  1238058133:{title:'Negotiation Methods', description:'Tools to reach fair, mutually beneficial agreements.'},
+  1238058134:{title:'Time Management', description:'Practical tools and strategies to better manage your work tasks.'},
+  1238058441:{title:'Intermediate Excel', description:'At this level you\'ll learn to use worksheet functions and create charts.'},
+  1238058608:{title:'Labor Regulation and Legislation', description:'Effective, applicable tools for legal compliance and promoting a fair, productive work environment.'},
+  1238058951:{title:'Microsoft Teams', description:'Tools to revolutionize your workspace, improve communication, and boost your productivity.'},
+  1238058953:{title:'HAIs (Healthcare-Associated Infections)', description:'Skills needed to ensure safe environments free of microorganisms.'},
+  1238060887:{title:'Advanced Excel', description:'Advanced-level command of Microsoft Excel.'},
+  1238061072:{title:'Social Media Management for Business', description:'Manage social media like a pro: from analytics to crisis response.'},
+  1238066146:{title:'Karin Law for Leaders', description:'From identifying misconduct to implementing effective prevention protocols.'},
+  1238072596:{title:'Leading High-Performance Teams', description:'Essential tools for team leadership.'},
+  1238072613:{title:'Responsible Leadership', description:'Provides the knowledge leaders need to empower themselves.'},
+  1238073823:{title:'TACUPEM Elderly Care', description:'Tools for caring for older adults.'},
+  1238077244:{title:'Workplace Risk Prevention', description:'Prevent workplace accidents through safe practices.'},
+  1238084235:{title:'Artificial Intelligence in Action', description:'Practical uses to power up your work with generative AI.'},
   1238084577:{title:'Artificial Intelligence in Action + Tablet', description:'Power up your work with generative AI. Includes tablet.'},
+  1238086192:{title:'Everyday Feedback', description:'Strengthen communication and teamwork with effective feedback.'},
+  1238086452:{title:'Karin Law for Employees', description:'Promotes safe workplaces free of harassment.'},
+  1238086724:{title:'It\'s Not "No", It\'s an Alternative', description:'Turn "it can\'t be done" into solutions that build trust.'},
+  1238087083:{title:'An Attitude of Excellence: Quality That Leaves a Mark', description:'Elevate your performance with an attitude of excellence.'},
+  1238087803:{title:'8 Superpowers of Financial Wellness + Tablet', description:'Turn financial stress into freedom, clarity, and purpose. Includes tablet.'},
+  1238089561:{title:'Agility That Inspires: Leading Through Change', description:'Lead change with clarity, adaptability, and inspiring impact.'},
 };
 function tCurso(c,field){const o=CURSOS_EN[c.codigo];return (LNG==='en'&&o&&o[field])?o[field]:c[field];}
+// Etiquetas de categoría/duración/nivel para la UI (sidebar, chips). Los valores de dominio en español (curso.categoria/nivel, CATS keys) no cambian — solo la etiqueta visible.
+const CATS_LABEL_EN={
+  normativos:'regulatory courses',informatica:'IT & software',transversales:'cross-cutting skills',
+  ventas:'sales & service',salud:'health & prevention',idiomas:'language academy',
+  tecnicas:'specific technical skills',emprendimiento:'entrepreneurship & personal development',
+  marketing:'digital marketing',tablet:'tablet-included courses',
+};
+const CATS_SHORT_EN={
+  normativos:'regulatory',informatica:'IT',transversales:'cross-cutting',ventas:'sales',salud:'health',
+  idiomas:'languages',tecnicas:'technical',emprendimiento:'entrepreneurship',marketing:'marketing',tablet:'with tablet',
+};
+const DUR_LABEL_EN={'0-50':'0 – 50 hours','51-100':'51 – 100 hours','101-150':'101 – 150 hours','150+':'over 150 hours'};
+const NIV_LABEL_EN={'básico':'basic','intermedio':'intermediate','avanzado':'advanced'};
+function catLabel(id){return LNG==='en'?CATS_LABEL_EN[id]:CATS[id].label;}
+function catShort(id){return LNG==='en'?CATS_SHORT_EN[id]:CATS[id].short;}
+function durLabel(id){return LNG==='en'?DUR_LABEL_EN[id]:DUR.find(d=>d.id===id).label;}
+function nivLabel(id){return LNG==='en'?NIV_LABEL_EN[id]:NIV.find(n=>n.id===id).label;}
 let LNG=(new URLSearchParams(location.search).get('lng')||'es').slice(0,2)==='en'?'en':'es';
+function applyStaticI18n(){
+  document.getElementById('demoBanner').innerHTML=tt('demoBanner');
+  document.getElementById('qh').placeholder=tt('searchPlaceholder');
+  document.getElementById('navCatalogo').textContent=tt('navCatalogo');
+  document.getElementById('navNuevo').textContent=tt('navNuevo');
+  document.getElementById('heroKicker').textContent=tt('heroKicker');
+  document.getElementById('heroTitlePre').textContent=tt('heroTitlePre');
+  document.getElementById('heroTitleEm').textContent=tt('heroTitleEm');
+  document.getElementById('heroTitlePost').textContent=tt('heroTitlePost');
+  document.getElementById('heroSub').textContent=tt('heroSub');
+  document.getElementById('sealSence').lastChild.textContent=tt('sealSence');
+  document.getElementById('sealStudio').lastChild.textContent=tt('sealStudio');
+  document.getElementById('railTitlePre').textContent=tt('railTitlePre');
+  document.getElementById('railTitleB').textContent=tt('railTitleB');
+  document.getElementById('railSub').textContent=tt('railSub');
+  document.getElementById('railSlideTxt').textContent=tt('railSlide');
+  document.getElementById('railPrev').setAttribute('aria-label',tt('railPrev'));
+  document.getElementById('railNext').setAttribute('aria-label',tt('railNext'));
+  document.getElementById('catalogTitlePre').textContent=tt('catalogTitlePre');
+  document.getElementById('catalogTitleB').textContent=tt('catalogTitleB');
+  document.getElementById('filtBtnTxt').textContent=tt('filtBtn');
+  document.getElementById('footerMotto1').textContent=tt('footerMotto1');
+  document.getElementById('footerMotto2').textContent=tt('footerMotto2');
+  document.getElementById('footerRight').lastChild.textContent=tt('footerRight');
+  document.getElementById('drawer').setAttribute('aria-label',tt('drawerAriaLabel'));
+  document.getElementById('dclose').setAttribute('aria-label',tt('drawerClose'));
+  document.getElementById('dplay').setAttribute('aria-label',tt('drawerPlay'));
+  document.getElementById('ctaQuoteTxt').textContent=tt('ctaQuote');
+  document.getElementById('lbCloseTxt').textContent=tt('lbClose');
+}
 function setLng(lng){
   LNG=lng;
   const u=new URL(location.href);u.searchParams.set('lng',lng);history.replaceState(null,'',u);
   document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.lng===lng));
-  document.getElementById('qh').placeholder=I18N[LNG].searchPlaceholder;
+  applyStaticI18n();
   render();buildSidebar();buildRail();
 }
 
@@ -447,30 +643,30 @@ function buildRail(){
       ${brandArt(cat)}<img src="${pos}" loading="lazy" alt=""/>${tileVideo(src,pos)}${own?muteBtn():''}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
       <span class="stylechip ${isScorm?'sky':''}"><span class="material-icons-round" style="font-size:13px">${isScorm?'touch_app':'movie'}</span>${m.style}</span>
-      <span class="live">${own?'<span class="dot"></span>en vivo':`<span class="material-icons-round" style="font-size:12px">${isScorm?'open_in_new':'play_circle'}</span>${isScorm?'ver experiencia':'ver original'}`}</span>
+      <span class="live">${own?`<span class="dot"></span>${tt('railLive')}`:`<span class="material-icons-round" style="font-size:12px">${isScorm?'open_in_new':'play_circle'}</span>${isScorm?tt('railViewExperience'):tt('railViewOriginal')}`}</span>
       <div class="fplay"><span class="material-icons-round">${isScorm?'open_in_new':'play_arrow'}</span></div>
-      <div class="ftxt"><small>${cat.short}</small><h3 class="nolow">${tCurso(c,'title')}</h3></div></div>`;
+      <div class="ftxt"><small>${catShort(c.categoria)}</small><h3 class="nolow">${tCurso(c,'title')}</h3></div></div>`;
   }).join('');
   // piezas adicionales reales sin curso propio en el grid (podcast, teaser)
   function extraTile(item,icon){
-    const cat=CATS[CURSOS.find(c=>c.codigo===item.linkTo).categoria];
+    const linked=CURSOS.find(c=>c.codigo===item.linkTo),cat=CATS[linked.categoria];
     return `<div class="ftile" role="button" tabindex="0" onclick="openDrawer(${item.linkTo})" onkeydown="if(event.key==='Enter')openDrawer(${item.linkTo})">
       ${brandArt(cat)}<img src="${item.poster}" loading="lazy" alt=""/>${tileVideo(item.native,item.poster)}${muteBtn()}<div class="grad"></div>
       <svg class="route" viewBox="0 0 120 120" fill="none"><path d="M-10 30 C 30 30 30 70 70 70 S 110 60 130 90" stroke="${cat.color}" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="70" r="6" fill="${cat.color}"/></svg>
       <span class="stylechip"><span class="material-icons-round" style="font-size:13px">${icon}</span>${item.style}</span>
-      <span class="live"><span class="dot"></span>en vivo</span>
+      <span class="live"><span class="dot"></span>${tt('railLive')}</span>
       <div class="fplay"><span class="material-icons-round">play_arrow</span></div>
-      <div class="ftxt"><small>${cat.short}</small><h3 class="nolow">${item.title}</h3></div></div>`;
+      <div class="ftxt"><small>${catShort(linked.categoria)}</small><h3 class="nolow">${item.title}</h3></div></div>`;
   }
   html+=extraTile(MEDIA.__podcast,'podcasts');
   html+=extraTile(MEDIA.__teaser,'auto_awesome');
   const es=PREVIEW_POOL[pi++%PREVIEW_POOL.length];
-  html+=`<div class="ftile recycled" role="button" tabindex="0" onclick="openLB('${EXPLORA360}','explora 360')" onkeydown="if(event.key==='Enter')openLB('${EXPLORA360}','explora 360')">
+  html+=`<div class="ftile recycled" role="button" tabindex="0" onclick="openLB('${EXPLORA360}','${tt('railExplora360')}')" onkeydown="if(event.key==='Enter')openLB('${EXPLORA360}','${tt('railExplora360')}')">
       ${brandArt(CATS.tecnicas)}<img src="${posterOf(es)}" loading="lazy" alt=""/>${tileVideo(es,posterOf(es))}<div class="grad"></div>
-      <span class="stylechip sky"><span class="material-icons-round" style="font-size:13px">360</span>experiencia 360</span>
-      <span class="live"><span class="material-icons-round" style="font-size:12px">open_in_new</span>ver experiencia</span>
+      <span class="stylechip sky"><span class="material-icons-round" style="font-size:13px">360</span>${tt('rail360Experience')}</span>
+      <span class="live"><span class="material-icons-round" style="font-size:12px">open_in_new</span>${tt('railViewExperience')}</span>
       <div class="fplay"><span class="material-icons-round">open_in_new</span></div>
-      <div class="ftxt"><small>scorm interactivo</small><h3 class="nolow">explora 360°</h3></div></div>`;
+      <div class="ftxt"><small>${tt('railScormInteractive')}</small><h3 class="nolow">${tt('railExplora360')}</h3></div></div>`;
   rail.innerHTML=html;
   rail.insertAdjacentHTML('beforeend',html); // set duplicado -> loop infinito sin salto
   wireRail();
@@ -553,23 +749,23 @@ function fsec(key,title,icon,rows,active){
     <div class="frows">${rows}</div></div>`;
 }
 function buildSidebar(){
-  const catRows=Object.entries(CATS).filter(([k])=>counts[k]).map(([k,v])=>rowHTML('cat',k,v.label,counts[k],v.color,Math.round(counts[k]/maxc*100),F.cat.includes(k))).join('');
-  const durRows=DUR.map(d=>rowHTML('dur',d.id,d.label,null,null,null,F.dur.includes(d.id))).join('');
-  const nivRows=NIV.map(n=>rowHTML('niv',n.id,n.label,null,null,null,F.niv.includes(n.id))).join('');
+  const catRows=Object.entries(CATS).filter(([k])=>counts[k]).map(([k,v])=>rowHTML('cat',k,catLabel(k),counts[k],v.color,Math.round(counts[k]/maxc*100),F.cat.includes(k))).join('');
+  const durRows=DUR.map(d=>rowHTML('dur',d.id,durLabel(d.id),null,null,null,F.dur.includes(d.id))).join('');
+  const nivRows=NIV.map(n=>rowHTML('niv',n.id,nivLabel(n.id),null,null,null,F.niv.includes(n.id))).join('');
   const act=nActivos();
-  const chips=F.cat.map(id=>`<span class="sbchip" onclick="toggle('cat','${id}')">${CATS[id].short}<span class="material-icons-round">close</span></span>`).join('');
+  const chips=F.cat.map(id=>`<span class="sbchip" onclick="toggle('cat','${id}')">${catShort(id)}<span class="material-icons-round">close</span></span>`).join('');
   sidebar.innerHTML=`
     <div class="sbtop">
-      <div class="sbtitle"><span class="material-icons-round">tune</span><h3>filtros</h3>${act>0?`<span class="badge">${act}</span>`:''}
-        ${act>0?'<span class="clear" onclick="clearF()">limpiar</span>':''}
+      <div class="sbtitle"><span class="material-icons-round">tune</span><h3>${tt('sbTitle')}</h3>${act>0?`<span class="badge">${act}</span>`:''}
+        ${act>0?`<span class="clear" onclick="clearF()">${tt('sbClear')}</span>`:''}
         <button class="clear closem" style="background:none;border:none;cursor:pointer;display:none" onclick="toggleSidebar(false)"><span class="material-icons-round" style="color:var(--muted)">close</span></button>
       </div>
-      <p class="sbcount"><b>${aplicar().length}</b> ${I18N[LNG].coursesFound}</p>
+      <p class="sbcount"><b>${aplicar().length}</b> ${tt('coursesFound')}</p>
       ${chips?`<div class="sbchips">${chips}</div>`:''}
     </div>
-    ${fsec('cat','área temática','category',catRows,F.cat.length)}
-    ${fsec('dur','duración','schedule',durRows,F.dur.length)}
-    ${fsec('niv','nivel','bar_chart',nivRows,F.niv.length)}`;
+    ${fsec('cat',tt('sbArea'),'category',catRows,F.cat.length)}
+    ${fsec('dur',tt('sbDuration'),'schedule',durRows,F.dur.length)}
+    ${fsec('niv',tt('sbLevel'),'bar_chart',nivRows,F.niv.length)}`;
   // mostrar boton cerrar en mobile
   const cm=sidebar.querySelector('.closem'); if(window.matchMedia('(max-width:900px)').matches&&cm)cm.style.display='inline-flex';
 }
@@ -579,7 +775,7 @@ function clearF(){F.cat=[];F.dur=[];F.niv=[];render();buildSidebar();}
 
 function aplicar(){
   return CURSOS.filter(c=>{
-    if(F.q.trim()){const q=F.q.toLowerCase();if(!(c.title.toLowerCase().includes(q)||c.description.toLowerCase().includes(q)||CATS[c.categoria].label.includes(q)))return false;}
+    if(F.q.trim()){const q=F.q.toLowerCase();if(!(tCurso(c,'title').toLowerCase().includes(q)||tCurso(c,'description').toLowerCase().includes(q)||catLabel(c.categoria).toLowerCase().includes(q)))return false;}
     if(F.dur.length&&!F.dur.some(id=>DUR.find(d=>d.id===id).f(c.horas)))return false;
     if(F.niv.length&&!F.niv.includes(c.nivel))return false;
     if(F.cat.length&&!F.cat.includes(c.categoria))return false;
@@ -605,23 +801,23 @@ function thumbInner(c){
 function render(){
   const list=aplicar();
   document.getElementById('cN').textContent=list.length;
-  document.getElementById('cLabel').textContent=I18N[LNG].coursesFound;
-  if(!list.length){grid.innerHTML='<div class="empty"><span class="material-icons-round">search_off</span><p>no hay cursos con esos filtros</p></div>';return;}
+  document.getElementById('cLabel').textContent=tt('coursesFound');
+  if(!list.length){grid.innerHTML=`<div class="empty"><span class="material-icons-round">search_off</span><p>${tt('emptyMsg')}</p></div>`;return;}
   grid.innerHTML=list.map((c,i)=>{
     const cat=CATS[c.categoria],m=MEDIA[c.codigo];
     const hasNative=m&&m.native,media=m&&(m.native||m.drive||m.scorm);
-    const mediaLabel=m?(m.native?I18N[LNG].previewReal:(m.drive?'video':'interactivo')):'';
+    const mediaLabel=m?(m.native?tt('mediaNative'):(m.drive?tt('mediaDrive'):tt('mediaScorm'))):'';
     return `<article class="card" role="button" tabindex="0" aria-label="${tCurso(c,'title')}" onclick='openDrawer(${c.codigo})' onkeydown="if(event.key==='Enter')openDrawer(${c.codigo})">
       <div class="thumb">${thumbInner(c)}<div class="scan"></div>
-        <span class="catpill"><span class="material-icons-round">${cat.icon}</span>${cat.short}</span>
-        ${c.nuevo?'<span class="newpill">nuevo</span>':''}
+        <span class="catpill"><span class="material-icons-round">${cat.icon}</span>${catShort(c.categoria)}</span>
+        ${c.nuevo?`<span class="newpill">${tt('newPill')}</span>`:''}
         ${media?`<span class="mediapill"><span class="dot"></span><span class="material-icons-round">${m.scorm?'touch_app':'movie'}</span>${mediaLabel}</span>`:''}
         ${media&&!hasNative?'<span class="playorb"><span class="material-icons-round">play_arrow</span></span>':''}
       </div>
       <div class="cbody"><h3>${tCurso(c,'title')}</h3><p>${tCurso(c,'description')}</p>
-        <div class="cmeta"><span class="m"><span class="material-icons-round">schedule</span>${c.horas} h</span>
-          <span class="m"><span class="material-icons-round">event</span>≈${semanas(c.horas)} sem</span>
-          <span class="price"><b>${money(c.imputable)}</b><i>imputable sence</i></span></div>
+        <div class="cmeta"><span class="m"><span class="material-icons-round">schedule</span>${c.horas} ${tt('hours')}</span>
+          <span class="m"><span class="material-icons-round">event</span>${tt('weeksApprox')}${semanas(c.horas)} sem</span>
+          <span class="price"><b>${money(c.imputable)}</b><i>${tt('imputableSence')}</i></span></div>
       </div></article>`;
   }).join('');
   wireVideos();
@@ -649,7 +845,7 @@ function openDrawer(cod){
   if(m&&m.native){dvid.style.display='block';dvid.poster=m.poster;dvid.src=m.native;dvid.muted=true;dvid.play().catch(()=>{});dport.src=m.poster;dport.classList.remove('hide');}
   else if(m&&m.drive){dimg.style.display='block';dimg.src=driveThumb(m.drive);dimg.onerror=()=>{dimg.style.display='none';};dport.src=driveThumb(m.drive,400);dport.classList.remove('hide');document.getElementById('dplay').classList.remove('hide');}
   else if(m&&m.scorm){document.getElementById('dplay').classList.remove('hide');}
-  document.getElementById('dKick').textContent=cat.short+' · sence';
+  document.getElementById('dKick').textContent=catShort(c.categoria)+' · sence';
   document.getElementById('dTitle').textContent=tCurso(c,'title');
   document.getElementById('ctaMail').href='mailto:ventas@umine.com?subject='+encodeURIComponent('cotización curso: '+c.title+' — mi empresa');
   const ctaPdf=document.getElementById('ctaPdf');
@@ -661,25 +857,25 @@ function openDrawer(cod){
   const nativeBig=m&&m.native;
   const interactive=m&&!m.native&&(m.drive||m.scorm);
   document.getElementById('dbody').innerHTML=`
-    <div class="badges"><span class="bdg sky"><span class="material-icons-round" style="font-size:13px">cast</span>e-learning autogestionado</span>
-      <span class="bdg kiwi"><span class="material-icons-round" style="font-size:13px">verified</span>imputable sence</span>
+    <div class="badges"><span class="bdg sky"><span class="material-icons-round" style="font-size:13px">cast</span>${tt('badgeElearning')}</span>
+      <span class="bdg kiwi"><span class="material-icons-round" style="font-size:13px">verified</span>${tt('badgeImputable')}</span>
       ${m?`<span class="bdg lemon"><span class="material-icons-round" style="font-size:13px">auto_awesome</span>${m.style}</span>`:''}</div>
-    <div class="dsect"><h4><span class="material-icons-round">my_location</span>lo que tu equipo logra</h4><p>${tCurso(c,'description')}</p></div>
+    <div class="dsect"><h4><span class="material-icons-round">my_location</span>${tt('objective')}</h4><p>${tCurso(c,'description')}</p></div>
     <div class="g3">
-      <div class="stat"><div class="ic"><span class="material-icons-round">schedule</span></div><b>${c.horas} h</b><span>duración</span></div>
-      <div class="stat"><div class="ic"><span class="material-icons-round">event_available</span></div><b>≈ ${semanas(c.horas)} sem</b><span>estimado</span></div>
-      <div class="stat"><div class="ic"><span class="material-icons-round">payments</span></div><b>${money(c.imputable)}</b><span>imputable</span></div></div>
-    <p class="finePrint">franquicia tributaria sence — sujeto a tope legal por trabajador. nivel: ${c.nivel}.</p>
+      <div class="stat"><div class="ic"><span class="material-icons-round">schedule</span></div><b>${c.horas} h</b><span>${tt('statHours')}</span></div>
+      <div class="stat"><div class="ic"><span class="material-icons-round">event_available</span></div><b>≈ ${semanas(c.horas)} sem</b><span>${tt('statWeeks')}</span></div>
+      <div class="stat"><div class="ic"><span class="material-icons-round">payments</span></div><b>${money(c.imputable)}</b><span>${tt('statImputable')}</span></div></div>
+    <p class="finePrint">${tt('finePrint')}${nivLabel(c.nivel)}.</p>
     ${nativeBig?`<button class="interbtn" onclick="openLBVideo('${m.native}','${m.poster}','${c.title.replace(/'/g,'')}')">
         <span class="ic"><span class="material-icons-round">fullscreen</span></span>
-        <span><b>ver en pantalla completa, con sonido</b><span>${m.style}</span></span>
+        <span><b>${tt('fullscreenBtn')}</b><span>${m.style}</span></span>
         <span class="material-icons-round arr">arrow_forward</span></button>`:''}
     ${interactive?`<button class="interbtn" onclick="openLB('${m.scorm?m.scorm:driveEmbed(m.drive)}','${c.title.replace(/'/g,'')}')">
         <span class="ic"><span class="material-icons-round">${m.scorm?'touch_app':'play_arrow'}</span></span>
-        <span><b>${m.scorm?'abrir demo interactivo':'ver clip en pantalla completa'}</b><span>${m.style}</span></span>
+        <span><b>${m.scorm?tt('interactiveBtnScorm'):tt('interactiveBtnClip')}</b><span>${m.style}</span></span>
         <span class="material-icons-round arr">arrow_forward</span></button>`:''}
-    <div class="dsect"><h4><span class="material-icons-round">movie_filter</span>por qué se termina</h4>
-      <p>${m?(m.native?'esto es contenido real del curso. el mismo nivel de producción que mantiene a tus colaboradores viendo hasta el final.':(m.scorm?'incluye una experiencia interactiva (scorm) que tu equipo recorre dentro del curso.':'video del nuevo estándar audiovisual umine. reprodúcelo en pantalla completa.')):'producción audiovisual de estudio umine en cada módulo: el estándar que sube la finalización.'}</p></div>`;
+    <div class="dsect"><h4><span class="material-icons-round">movie_filter</span>${tt('whyFinishTitle')}</h4>
+      <p>${m?(m.native?tt('whyFinishNative'):(m.scorm?tt('whyFinishScorm'):tt('whyFinishDrive'))):tt('whyFinishDefault')}</p></div>`;
   drawer.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';
 }
 function drawerPlay(){if(curMedia&&curMedia.native)openLBVideo(curMedia.native,curMedia.poster,document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.drive)openLB(driveEmbed(curMedia.drive),document.getElementById('dTitle').textContent);else if(curMedia&&curMedia.scorm)openLB(curMedia.scorm,document.getElementById('dTitle').textContent);}
@@ -713,7 +909,7 @@ function onSearch(v){F.q=v;render();buildSidebar();}
 document.getElementById('qh').addEventListener('input',e=>onSearch(e.target.value));
 
 document.querySelectorAll('.langbtn').forEach(b=>b.classList.toggle('on',b.dataset.lng===LNG));
-document.getElementById('qh').placeholder=I18N[LNG].searchPlaceholder;
+applyStaticI18n();
 buildRail();buildSidebar();render();
 </script>
 </body>
