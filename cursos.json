@@ -100,7 +100,7 @@
         "scorm": "https://360.articulate.com/review/content/d81e0208-0d95-44b2-857f-bad49cdeebd4/review",
         "style": "mediaStyleInteractive"
       },
-      "image": null
+      "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/878/courses/36888/d4364ede626fbb5722c0c873ca9a939e.png"
     },
     {
       "codigo": 1238060887,
@@ -914,7 +914,7 @@
         "description": "Tools to strengthen your skills, from fundamentals to practical application."
       },
       "media": null,
-      "image": null
+      "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/782/courses/8923/b626c156a078abc2c449592499beadac.png"
     },
     {
       "codigo": 1238032680,
