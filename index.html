@@ -272,7 +272,7 @@
     <div class="hwin">
       <div class="hcol">
         <div class="kicker"><span class="ln"></span><span id="heroKicker">para empresas · imputable sence · catálogo 2026</span></div>
-        <h1 class="htitle"><span id="heroTitlePre">cursos que se </span><em id="heroTitleEm">viven</em><span id="heroTitlePost"> antes de empezar</span></h1>
+        <h1 class="htitle"><span id="heroTitlePre">cursos que se </span><em id="heroTitleEm">viven</em><span id="heroTitlePost"> antes de empezar.</span></h1>
         <p class="hsub" id="heroSub">capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.</p>
         <div class="hseals">
           <span class="seal" id="sealSence"><span class="material-icons-round">verified</span>organismo registrado sence</span>
@@ -349,7 +349,7 @@
     <div class="dbody thin" id="dbody"></div>
     <div class="dfoot">
       <a class="cta y" id="ctaMail" target="_blank" rel="noopener noreferrer"><span class="material-icons-round">send</span><span id="ctaQuoteTxt">cotizar este curso</span></a>
-      <a class="cta o" id="ctaPdf" href="#" target="_blank" rel="noopener noreferrer" title="ver ficha pdf" aria-label="ver ficha pdf"><span class="material-icons-round">description</span></a>
+      <a class="cta o" id="ctaPdf" href="#" target="_blank" rel="noopener noreferrer" title="descargar ficha" aria-label="descargar ficha"><span class="material-icons-round">description</span><span id="ctaPdfTxt">descargar ficha</span></a>
     </div>
   </aside>
 
@@ -370,7 +370,7 @@ const I18N={
     searchPlaceholder:'buscar curso…',previewReal:'vista previa real',coursesFound:'cursos encontrados',
     navCatalogo:'catálogo',navNuevo:'nuevo estándar',
     heroKicker:'para empresas · imputable sence · catálogo 2026',
-    heroTitlePre:'cursos que se ',heroTitleEm:'viven',heroTitlePost:' antes de empezar',
+    heroTitlePre:'cursos que se ',heroTitleEm:'viven',heroTitlePost:' antes de empezar.',
     heroSub:'capacitación e-learning imputable a tu franquicia sence, con producción audiovisual propia que sí engancha a tus equipos.',
     sealSence:'organismo registrado sence',sealStudio:'producido en estudio umine',
     railTitlePre:'nuevo estándar ',railTitleB:'audiovisual.',
@@ -385,7 +385,7 @@ const I18N={
     footerMotto1:'desarrollamos la habilidad, ',footerMotto2:'potenciamos el talento',
     footerRight:'organismo técnico registrado sence · umine 2026',
     drawerAriaLabel:'ficha de curso',drawerClose:'cerrar',drawerPlay:'reproducir',
-    ctaQuote:'cotizar este curso',ctaPdf:'ver ficha pdf',
+    ctaQuote:'cotizar este curso',ctaPdf:'descargar ficha',
     badgeElearning:'e-learning autogestionado',badgeImputable:'imputable sence',
     objective:'lo que tu equipo logra',statHours:'duración',statWeeks:'estimado',statImputable:'imputable',
     finePrint:'franquicia tributaria sence — sujeto a tope legal por trabajador. nivel: ',
@@ -410,7 +410,7 @@ const I18N={
     searchPlaceholder:'search course…',previewReal:'real preview',coursesFound:'courses found',
     navCatalogo:'catalog',navNuevo:'new standard',
     heroKicker:'for businesses · SENCE-eligible · 2026 catalog',
-    heroTitlePre:'courses you ',heroTitleEm:'live',heroTitlePost:' before you start',
+    heroTitlePre:'courses you ',heroTitleEm:'live',heroTitlePost:' before you start.',
     heroSub:'SENCE tax-franchise-eligible e-learning, with in-house video production your teams actually watch.',
     sealSence:'registered SENCE training provider',sealStudio:'produced at umine studio',
     railTitlePre:'new ',railTitleB:'audiovisual standard.',
@@ -425,7 +425,7 @@ const I18N={
     footerMotto1:'we develop the skill, ',footerMotto2:'we empower the talent',
     footerRight:'registered SENCE training provider · umine 2026',
     drawerAriaLabel:'course sheet',drawerClose:'close',drawerPlay:'play',
-    ctaQuote:'request this course',ctaPdf:'view PDF sheet',
+    ctaQuote:'request this course',ctaPdf:'download sheet',
     badgeElearning:'self-paced e-learning',badgeImputable:'SENCE-eligible',
     objective:'what your team achieves',statHours:'duration',statWeeks:'estimated',statImputable:'eligible value',
     finePrint:'SENCE tax franchise — subject to legal cap per worker. level: ',
@@ -484,6 +484,9 @@ function applyStaticI18n(){
   document.getElementById('dclose').setAttribute('aria-label',tt('drawerClose'));
   document.getElementById('dplay').setAttribute('aria-label',tt('drawerPlay'));
   document.getElementById('ctaQuoteTxt').textContent=tt('ctaQuote');
+  document.getElementById('ctaPdfTxt').textContent=tt('ctaPdf');
+  const ctaPdfEl=document.getElementById('ctaPdf');
+  ctaPdfEl.title=tt('ctaPdf'); ctaPdfEl.setAttribute('aria-label',tt('ctaPdf'));
   document.getElementById('lbCloseTxt').textContent=tt('lbClose');
 }
 function setLng(lng){
