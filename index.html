@@ -812,18 +812,19 @@ fetch('cursos.json').then(r=>{
   for(const[k,v]of Object.entries(j.categorias))CATS[k]={label:v.label,short:v.short,icon:v.icon,color:v.color};
   CATS_LABEL_EN={};CATS_SHORT_EN={};
   for(const[k,v]of Object.entries(j.categorias)){CATS_LABEL_EN[k]=v.labelEn;CATS_SHORT_EN[k]=v.shortEn;}
+  const cursosVisibles=j.cursos.filter(c=>c.visible!==false); // oculta cursos con código SENCE vencido sin borrar sus datos (pdf/media/image quedan en cursos.json)
   MEDIA={};
-  for(const c of j.cursos)if(c.media)MEDIA[c.codigo]=c.media;
+  for(const c of cursosVisibles)if(c.media)MEDIA[c.codigo]=c.media;
   for(const e of j.railExtras)MEDIA[e.key]=e;
-  CURSOS=j.cursos.map(c=>{const{en,media,...rest}=c;return rest;});
+  CURSOS=cursosVisibles.map(c=>{const{en,media,visible,...rest}=c;return rest;});
   CURSOS.sort((a,b)=>(MEDIA[b.codigo]?1:0)-(MEDIA[a.codigo]?1:0));
   CURSOS_EN={};
-  for(const c of j.cursos)if(c.en)CURSOS_EN[c.codigo]=c.en;
+  for(const c of cursosVisibles)if(c.en)CURSOS_EN[c.codigo]=c.en;
   counts={};CURSOS.forEach(c=>counts[c.categoria]=(counts[c.categoria]||0)+1);
   maxc=Math.max(1,...Object.values(counts));
   buildRail();buildSidebar();render();
-  if(grid.querySelectorAll('.card').length!==81)console.warn('VERIFY FAIL: grid has '+grid.querySelectorAll('.card').length+' cards (expected 81)');
-  if(Object.values(counts).reduce((a,b)=>a+b,0)!==81)console.warn('VERIFY FAIL: sidebar counts sum to '+Object.values(counts).reduce((a,b)=>a+b,0)+' (expected 81)');
+  if(grid.querySelectorAll('.card').length!==CURSOS.length)console.warn('VERIFY FAIL: grid has '+grid.querySelectorAll('.card').length+' cards (expected '+CURSOS.length+')');
+  if(Object.values(counts).reduce((a,b)=>a+b,0)!==CURSOS.length)console.warn('VERIFY FAIL: sidebar counts sum to '+Object.values(counts).reduce((a,b)=>a+b,0)+' (expected '+CURSOS.length+')');
   if(!MEDIA.__podcast)console.warn('VERIFY FAIL: MEDIA.__podcast missing');
   if(!MEDIA.__teaser)console.warn('VERIFY FAIL: MEDIA.__teaser missing');
 }).catch(err=>{

@@ -295,6 +295,7 @@
       "nivel": "básico",
       "imputable": 257600,
       "nuevo": false,
+      "visible": false,
       "description": "Permite abordar situaciones de agresión en el contexto de una atención de salud.",
       "pdf": "fichas/proteccion-para-trabajadores-de-la-salud-norma-28.pdf",
       "en": {
@@ -320,23 +321,6 @@
       },
       "media": null,
       "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/717/courses/22956/197a51750ec785b1db6127d705d9f5db.png"
-    },
-    {
-      "codigo": 1238033067,
-      "title": "Manejo de Extintores",
-      "categoria": "normativos",
-      "horas": 65,
-      "nivel": "intermedio",
-      "imputable": 364000,
-      "nuevo": false,
-      "description": "Fundamentales sobre la normativa legal vigente en cuanto al manejo y uso de extintores.",
-      "pdf": "fichas/manejo-de-extintores.pdf",
-      "en": {
-        "title": "Fire Extinguisher Handling",
-        "description": "Essentials of current legal regulations on handling and using fire extinguishers."
-      },
-      "media": null,
-      "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/img/assets/courses/2351/fd866f636fce99353a633d4c7b61ff85.png"
     },
     {
       "codigo": 1238058608,
@@ -584,6 +568,7 @@
       "nivel": "intermedio",
       "imputable": 291200,
       "nuevo": false,
+      "visible": false,
       "description": "Saber abordar los cambios que se dan con frecuencia.",
       "pdf": "fichas/habilidades-de-adaptacion-laboral.pdf",
       "en": {
@@ -618,6 +603,7 @@
       "nivel": "intermedio",
       "imputable": 324800,
       "nuevo": false,
+      "visible": false,
       "description": "Conocimientos fundamentales sobre la comunicación en relación con los conflictos.",
       "pdf": "fichas/resolucion-de-conflictos-laborales.pdf",
       "en": {
@@ -917,23 +903,6 @@
       "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/782/courses/8923/b626c156a078abc2c449592499beadac.png"
     },
     {
-      "codigo": 1238032680,
-      "title": "Transporte y traslado de pacientes",
-      "categoria": "salud",
-      "horas": 74,
-      "nivel": "intermedio",
-      "imputable": 414400,
-      "nuevo": false,
-      "description": "Criterios fundamentales implicados en el traslado de pacientes, ya sea intrahospitalario, terrestre o aéreo.",
-      "pdf": "fichas/transporte-y-traslado-de-pacientes.pdf",
-      "en": {
-        "title": "Patient Transport and Transfer",
-        "description": "Core criteria for patient transfer, whether in-hospital, ground, or air transport."
-      },
-      "media": null,
-      "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/868/courses/13042/234cdbc7cb0e77ce149208e94ce8a048.png"
-    },
-    {
       "codigo": 1238041579,
       "title": "Primeros auxilios para el entorno laboral",
       "categoria": "salud",
@@ -958,6 +927,7 @@
       "nivel": "intermedio",
       "imputable": 537600,
       "nuevo": false,
+      "visible": false,
       "description": "Herramientas muy útiles para prevenir el burnout.",
       "pdf": "fichas/prevencion-del-agotamiento-laboral-o-burnout.pdf",
       "en": {
@@ -1017,23 +987,6 @@
       },
       "media": null,
       "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/717/courses/9776/d0ae8e41ff56c68dfdb779a5dc943775.png"
-    },
-    {
-      "codigo": 1238033781,
-      "title": "Hábitos para una alimentación saludable",
-      "categoria": "salud",
-      "horas": 70,
-      "nivel": "intermedio",
-      "imputable": 392000,
-      "nuevo": false,
-      "description": "Conocimientos de los requerimientos nutricionales necesarios para llevar una dieta saludable.",
-      "pdf": "fichas/habitos-para-una-alimentacion-saludable.pdf",
-      "en": {
-        "title": "Habits for Healthy Eating",
-        "description": "Knowledge of the nutritional requirements needed for a healthy diet."
-      },
-      "media": null,
-      "image": "https://s3.us-east-1.amazonaws.com/uploads.classroom.tv-umn/uploads/institutions/717/courses/16716/7ce369579227db5a02c14ece87b1a78c.png"
     },
     {
       "codigo": 1238054635,
@@ -1162,6 +1115,7 @@
       "nivel": "intermedio",
       "imputable": 291200,
       "nuevo": false,
+      "visible": false,
       "description": "Contabilidad y los principales elementos del registro de movimientos financieros.",
       "pdf": "fichas/contabilidad-para-no-especialistas.pdf",
       "en": {
@@ -1281,6 +1235,7 @@
       "nivel": "básico",
       "imputable": 537600,
       "nuevo": false,
+      "visible": false,
       "description": "Una mirada global sobre las implicancias que tiene esta disciplina.",
       "pdf": "fichas/planificacion-y-gestion-basica-de-proyectos.pdf",
       "en": {
