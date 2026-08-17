@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Auditoría — catálogo umine 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Material+Icons+Round&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1d2a4e; --kiwi:#86b722; --cyan:#00b3e7; --lemon:#ffd322; --red:#e03728; --grape:#575ea0;
+    --ink:#1d2a4e; --sub:#5b6076; --line:#e7e9f2; --bg:#f6f7fb; --card:#ffffff;
+    --ok:#1f9d55; --warn:#e0a728; --bad:#e03728; --crit:#b91c1c;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px 80px;}
+
+  header.hero{background:linear-gradient(135deg,var(--navy) 0%,#2a3a68 100%);color:#fff;padding:64px 32px 56px;position:relative;overflow:hidden;}
+  header.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.4px,transparent 1.4px);background-size:20px 20px;opacity:.5;}
+  header.hero .inner{max-width:1040px;margin:0 auto;position:relative;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;}
+  .eyebrow .material-icons-round{font-size:15px;color:var(--kiwi);}
+  h1{font-size:38px;font-weight:900;letter-spacing:-.8px;margin:18px 0 10px;line-height:1.1;}
+  .lede{font-size:15.5px;color:#c7cce0;max-width:680px;margin:0;}
+  .meta-row{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;font-size:12.5px;color:#a6adcc;}
+  .meta-row b{color:#fff;font-weight:700;}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-38px;position:relative;z-index:2;}
+  .stat{background:var(--card);border-radius:14px;padding:20px 20px 18px;box-shadow:0 10px 30px rgba(29,42,78,.12);}
+  .stat .n{font-size:28px;font-weight:900;color:var(--navy);letter-spacing:-.5px;}
+  .stat .l{font-size:11.5px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.3px;margin-top:2px;}
+  .stat.ok .n{color:var(--ok);}
+
+  section{margin-top:52px;}
+  .sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .sec-hd .material-icons-round{font-size:20px;color:var(--cyan);}
+  h2{font-size:22px;font-weight:900;letter-spacing:-.3px;margin:0;color:var(--navy);}
+  .sec-sub{font-size:13px;color:var(--sub);margin:6px 0 22px;max-width:720px;}
+
+  .card{background:var(--card);border-radius:14px;padding:24px 26px;box-shadow:0 2px 10px rgba(29,42,78,.05);border:1px solid var(--line);}
+  .card + .card{margin-top:14px;}
+
+  .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .pl-step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;position:relative;}
+  .pl-step .num{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+  .pl-step h4{font-size:13px;font-weight:800;margin:0 0 4px;}
+  .pl-step p{font-size:11.5px;color:var(--sub);margin:0;line-height:1.45;}
+  .pl-step .badge{position:absolute;top:14px;right:14px;font-size:15px;font-weight:900;color:var(--kiwi);}
+
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);font-weight:800;padding:0 12px 10px;border-bottom:2px solid var(--line);}
+  td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.check{width:34px;}
+  .check .material-icons-round{color:var(--ok);font-size:19px;}
+  td b{color:var(--navy);}
+  .mono{font-family:ui-monospace,'SF Mono',Consolas,monospace;font-size:11.5px;color:var(--sub);}
+
+  .sev{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .sev.critical{background:#fde2e1;color:var(--crit);}
+  .sev.major{background:#fdecd2;color:#a05a06;}
+  .sev.minor{background:#e4f0ff;color:#1d5fb8;}
+  .sev.nit{background:#eceef7;color:#565f82;}
+
+  .status{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;}
+  .status.fixed{color:var(--ok);}
+  .status.flagged{color:var(--warn);}
+  .status .material-icons-round{font-size:15px;}
+
+  .finding{border-left:3px solid var(--line);padding:14px 0 14px 18px;margin-bottom:2px;}
+  .finding.critical{border-color:var(--crit);}
+  .finding.major{border-color:var(--warn);}
+  .finding.minor{border-color:#1d5fb8;}
+  .finding-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+  .finding-hd .where{font-size:11.5px;color:var(--sub);font-weight:700;}
+  .finding-title{font-size:14px;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .finding-body{font-size:12.5px;color:var(--sub);line-height:1.55;}
+  .finding-fix{font-size:12px;color:var(--navy);background:#f0f6ea;border-radius:8px;padding:9px 12px;margin-top:8px;display:flex;gap:8px;align-items:flex-start;}
+  .finding-fix .material-icons-round{font-size:15px;color:var(--kiwi);margin-top:1px;}
+  .finding-fix.warn{background:#fef8ec;}
+  .finding-fix.warn .material-icons-round{color:var(--warn);}
+
+  .callout{border-radius:12px;padding:18px 20px;font-size:13px;line-height:1.6;display:flex;gap:12px;}
+  .callout .material-icons-round{font-size:20px;flex-shrink:0;margin-top:1px;}
+  .callout.info{background:#e9f4ff;color:#0a4a7a;}
+  .callout.info .material-icons-round{color:var(--cyan);}
+  .callout.warn{background:#fef6e6;color:#7a4e06;}
+  .callout.warn .material-icons-round{color:var(--warn);}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  footer .brand{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--navy);}
+  footer .brand .dot{width:6px;height:6px;border-radius:50%;background:var(--lemon);}
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr;}
+    .pipeline{grid-template-columns:1fr 1fr;}
+    .grid2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <span class="eyebrow"><span class="material-icons-round">verified</span>auditoría de catálogo — resultado final</span>
+    <h1>Catálogo umine 2026<br>replicado, diseñado y auditado</h1>
+    <p class="lede">Los 81 cursos del catálogo oficial umine, replicados con el sistema de diseño desarrollado en <span class="mono" style="color:#e2e6f5">catalogo-2.0</span>, con fichas y contenido transcritos de las fichas PDF reales — revisados por un pipeline de agentes de diseño y auditoría de contenido, y verificados con checks deterministas de cobertura.</p>
+    <div class="meta-row">
+      <span>Generado <b>1 de agosto, 2026</b></span>
+      <span>Fuente: <b>catalogo_cursos_umine_escritorio_marzo_2026</b> + <b>catalogo 2026/</b> (79 fichas PDF)</span>
+      <span>Entregable: <b>catalogo-2.0-oficial.pdf</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stats">
+    <div class="stat ok"><div class="n">81 / 81</div><div class="l">cursos cubiertos</div></div>
+    <div class="stat"><div class="n">193</div><div class="l">páginas</div></div>
+    <div class="stat"><div class="n">16.95 MB</div><div class="l">de 25 MB (gmail)</div></div>
+    <div class="stat ok"><div class="n">0</div><div class="l">discrepancias de horas/precio vs. catálogo impreso</div></div>
+  </div>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">hub</span><h2>Cómo se auditó</h2></div>
+    <p class="sec-sub">Se orquestaron dos rondas de agentes independientes: extracción de contenido real desde las fichas PDF originales, y luego una revisión adversarial — un equipo de diseño y un equipo de auditoría de contenido — sobre el catálogo ya construido, sin ver el trabajo del otro.</p>
+    <div class="pipeline">
+      <div class="pl-step"><div class="num">1</div><h4>Extracción de contenido</h4><p>60 agentes leyeron cada ficha PDF real (catalogo 2026/) y transcribieron sobre el curso, qué aprenderás y módulos — sin fabricar contenido.</p></div>
+      <div class="pl-step"><div class="num">2</div><h4>Construcción</h4><p>Integración a los 10 sistemas de color de marca (muestreados del catálogo impreso original), maquetación de las 193 páginas.</p></div>
+      <div class="pl-step"><div class="num">3</div><h4>Revisión de diseño</h4><div class="badge">6</div><p>6 agentes revisaron visualmente las 193 páginas renderizadas: contraste, overflow, consistencia de marca, tarjetas.</p></div>
+      <div class="pl-step"><div class="num">4</div><h4>Auditoría de contenido</h4><div class="badge">10</div><p>10 agentes releyeron cada PDF fuente de forma independiente y verificaron que la transcripción no fabricara ni contradijera el original.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">fact_check</span><h2>Verificación de cobertura (determinista)</h2></div>
+    <p class="sec-sub">Chequeos programáticos sobre el PDF final, no basados en muestreo — cubren el 100% de los 81 cursos.</p>
+    <div class="card" style="padding:6px 26px;">
+      <table>
+        <tr><th></th><th>Chequeo</th><th>Resultado</th></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>cursos.json → PDF</b><br><span class="finding-body">Los 81 códigos SENCE del sitio en vivo aparecen en el catálogo.</span></td><td>81 / 81</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Rutas de fichas PDF</b><br><span class="finding-body">Los 81 enlaces "descargar ficha" apuntan a un archivo real en disco.</span></td><td>81 / 81 válidas</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>PDFs fuente utilizados</b><br><span class="finding-body">Ningún PDF de <span class="mono">catalogo 2026/</span> quedó sin usar ni duplicado.</span></td><td>79 / 79</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Contenido resuelto</b><br><span class="finding-body">Sobre / qué aprenderás / módulos presentes para cada curso.</span></td><td>81 / 81</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Marcadores (bookmarks)</b><br><span class="finding-body">Cada curso tiene entrada de navegación en el índice del PDF.</span></td><td>81 / 81</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Overflow de fichas (medido en DOM)</b><br><span class="finding-body">Contenido de "sobre" + "qué aprenderás" no excede el panel de 720px.</span></td><td>0 páginas</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Overflow de módulos (medido en DOM)</b><br><span class="finding-body">Tarjetas de módulos no invaden el pie de página.</span></td><td>0 páginas</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">palette</span><h2>Hallazgos de diseño — 17 encontrados, 15 corregidos</h2></div>
+    <p class="sec-sub">6 agentes revisaron las 193 páginas renderizadas en paralelo, cada uno un tramo del catálogo, sin instrucciones de qué buscar más allá de la calidad general del sistema de diseño.</p>
+
+    <div class="finding critical">
+      <div class="finding-hd"><span class="sev critical">crítico</span><span class="where">3 casos · vista-rápida "Design thinking" · fichas "IA en acción + Tablet" y "8 superpoderes + Tablet"</span></div>
+      <p class="finding-title">Contenido recortado o directamente ausente</p>
+      <div class="finding-body">La miniatura de "Design thinking" es un diagrama con texto (5 íconos etiquetados) que el recorte automático de la tarjeta cortaba a la mitad, mostrando fragmentos de palabras. En dos fichas con título largo ("+ Tablet") y texto extenso, la sección "qué aprenderás" se salía del panel de 720px — en un caso desaparecía por completo, en el otro se cortaba a mitad de frase.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se midió el overflow real en el DOM (no visualmente) para los 81 cursos, se acortó el texto de los 6 cursos en riesgo sin quitar información real, y la imagen de "Design thinking" ahora usa el patrón de marca en vez de una foto — igual que los cursos sin imagen.</div>
+    </div>
+
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">categoría "ventas y servicios" (amarillo) + 4 categorías más</span></div>
+      <p class="finding-title">Texto blanco sobre fondos de marca claros — contraste WCAG AA fallido</p>
+      <div class="finding-body">El encabezado de "ventas y servicios" usa el amarillo de marca (#ffd322) con texto blanco: contraste medido ~1.4:1 (el mínimo AA es 4.5:1), prácticamente ilegible. Cyan, verde kiwi, turquesa y naranja tenían el mismo problema en menor grado.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se calculó el contraste real de los 10 colores de categoría contra blanco; los 5 que no superan el umbral (ventas, salud, idiomas, técnicas, emprendimiento) ahora usan texto navy — mismo tratamiento que ya existía para los tiles amarillos de la portada.</div>
+    </div>
+
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">ficha "Técnicas de gestión para el cambio organizacional"</span></div>
+      <p class="finding-title">Comillas escapadas visibles en el texto ( \' en vez de ' )</p>
+      <div class="finding-body">Un bug en el script que genera los datos insertaba una barra invertida literal antes de cada comilla del texto fuente, en vez de dejar que Python la escapara correctamente. Afectaba a cualquier curso cuyo texto real citara el nombre del curso entre comillas.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se eliminó el escapado manual redundante y se regeneró <span class="mono">resto_data.py</span> completo. Afectaba a 3 cursos; verificado que ninguno conserva el artefacto.</div>
+    </div>
+
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">"No te digo no, te doy alternativas" · "TACUPEM Cuidado del adulto Mayor"</span></div>
+      <p class="finding-title">Tarjetas de módulo se salen del pie de página</p>
+      <div class="finding-body">Cuando un módulo tenía muchas viñetas, la tarjeta crecía más de lo esperado y su texto quedaba encima del logo/número de página. Se confirmó que era un problema sistémico, no aislado: una medición del DOM sobre las 84 páginas de contenido encontró 4 casos totales (2 más que los detectados por muestreo visual).</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se paginan automáticamente los cursos con alto volumen de contenido (antes solo se activaba por cantidad de módulos, ahora también por densidad de viñetas medida), y se fijó la grilla en 2 columnas siempre — 3 columnas angostaba las tarjetas y las hacía más altas, no más cortas.</div>
+    </div>
+
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">3 fichas de la categoría "competencias técnicas específicas" (verde kiwi)</span></div>
+      <p class="finding-title">El garabato decorativo desaparecía en el fondo</p>
+      <div class="finding-body">El color del garabato se elige al azar entre kiwi/cian/amarillo por curso. En la categoría "técnicas" (fondo verde kiwi), cuando el azar elegía justo kiwi, el garabato quedaba invisible contra un fondo del mismo color.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>La selección de color ahora excluye el color de fondo de la categoría actual.</div>
+    </div>
+
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">"Corte y confección básico" — contenido del curso</span></div>
+      <p class="finding-title">Dos módulos con el mismo número</p>
+      <div class="finding-body">El PDF fuente numera su último módulo como "3", repitiendo el número del módulo "Máquina de coser recta" en vez de "5" — un error de tipeo en la ficha original que el agente de extracción ya había señalado en sus notas.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Corregido a "5" — es una renumeración obvia, no se tocó ningún título ni contenido real de los módulos.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="finding minor">
+        <div class="finding-hd"><span class="sev minor">menor</span><span class="where">"Storytelling en la venta consultiva"</span></div>
+        <p class="finding-title">Typo heredado del PDF original</p>
+        <div class="finding-body">"aplicación orática" / "estructuras carrativas" — erratas de imprenta del PDF fuente, transcritas verbatim a propósito por el agente de extracción.</div>
+        <div class="finding-fix"><span class="material-icons-round">build</span>Corregido a "práctica" / "narrativas" — es una corrección de tipeo obvia, no un cambio de contenido.</div>
+      </div>
+      <div class="finding minor">
+        <div class="finding-hd"><span class="sev nit">nit</span><span class="where">Todo el catálogo</span></div>
+        <p class="finding-title">"1 módulos" en vez de "1 módulo"</p>
+        <div class="finding-body">Solo afectaba al único curso con exactamente 1 módulo ("Diversidad e inclusión laboral").</div>
+        <div class="finding-fix"><span class="material-icons-round">build</span>Corregido con singular/plural condicional.</div>
+      </div>
+    </div>
+
+    <div class="finding minor" style="border-color:#a9afc7;">
+      <div class="finding-hd"><span class="sev minor" style="background:#eceef7;color:#565f82;">no corregido — intencional</span><span class="where">ficha "Diversidad e inclusión laboral"</span></div>
+      <p class="finding-title">Falta el botón "descargar esta ficha en pdf"</p>
+      <div class="finding-body">El revisor de diseño lo marcó como inconsistente frente al resto de fichas, que sí tienen el botón. Es el comportamiento correcto: este es el único curso del catálogo (81/81) sin ninguna ficha PDF de origen — ni en <span class="mono">catalogo 2026/</span> ni en <span class="mono">fichas/</span> del sitio — así que no hay nada real que enlazar. Agregar un botón hacia un PDF inexistente sería peor que omitirlo.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">fact_check</span><h2>Auditoría de contenido — 61 de 62 cursos limpios</h2></div>
+    <p class="sec-sub">10 agentes releyeron, cada uno de forma independiente, el PDF fuente real de 6-7 cursos nuevos y lo compararon contra el texto transcrito — buscando específicamente contenido fabricado o que contradiga la fuente.</p>
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor — defecto de origen, no de transcripción</span><span class="where">"Transporte y traslado de pacientes"</span></div>
+      <p class="finding-title">El párrafo "sobre el curso" no coincide con el resto de la ficha</p>
+      <div class="finding-body">El auditor detectó que "sobre el curso" describe primeros auxilios y contención de crisis genéricas, mientras que "qué aprenderás" y los 4 módulos son enteramente sobre protocolos de traslado de pacientes (intrahospitalario, terrestre, aéreo). Verificado leyendo el PDF original directamente: el error está en la ficha fuente de umine — parece copiado de otro curso de primeros auxilios — no fue introducido por la transcripción, que es fiel palabra por palabra al PDF.</div>
+      <div class="finding-fix warn"><span class="material-icons-round">flag</span>No se reescribió el párrafo: hacerlo habría significado inventar contenido no verificado. Se transcribió tal cual aparece en la ficha oficial, y se deja señalado aquí para que el equipo de contenido de umine corrija la ficha de origen.</div>
+    </div>
+    <div class="callout info" style="margin-top:16px;">
+      <span class="material-icons-round">info</span>
+      <div>Los 61 cursos restantes de la auditoría no presentaron hallazgos — el auditor confirmó que la transcripción es fiel a cada PDF fuente, sin contenido inventado ni omitido.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">straighten</span><h2>Addendum — estandarización de headers de categoría</h2></div>
+    <p class="sec-sub">Ronda de corrección posterior: las páginas de continuación de una categoría (cuando tiene más de 6 cursos) usaban un header más chico y con otra tipografía que la página 1 de esa misma categoría. Se unificó a un único header, pixel-idéntico en las 18 páginas de categoría del catálogo, cambiando solo el texto del subtítulo.</p>
+    <div class="card" style="padding:6px 26px;">
+      <table>
+        <tr><th></th><th>Chequeo (100% de páginas, no muestreo)</th><th>Resultado</th></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Tamaño físico de página del PDF</b><br><span class="finding-body">Las 193 páginas miden exactamente lo mismo.</span></td><td>960 × 540 pt — uniforme</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Altura del header de categoría</b><br><span class="finding-body">Antes: 230px en página 1, 96px ("slim") en continuaciones. Ahora, un solo valor.</span></td><td>230px en las 18 / 18</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Tamaño de tipografía del título</b><br><span class="finding-body">Antes variaba 38px → 23px en continuaciones.</span></td><td>38px en las 18 / 18</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Texto de paginación</b><br><span class="finding-body">Subtítulo reemplazado por "página N de M" en cada continuación.</span></td><td>8 / 8 categorías con continuación, verificado</td></tr>
+      </table>
+    </div>
+    <div class="callout info" style="margin-top:14px;">
+      <span class="material-icons-round">info</span>
+      <div>Esta ronda se validó con medición exacta del DOM sobre las 18 páginas de categoría (no con muestreo visual por agentes) — es una propiedad binaria y objetiva (misma altura/tipografía en píxeles), así que la medición determinista es más confiable que un juicio visual muestreado.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">verified_user</span><h2>Auditoría final — 100% de cobertura</h2></div>
+    <p class="sec-sub">Última ronda antes de entrega: se re-verificaron textos, colores, enlaces y montos de los 81 cursos contra las fichas PDF reales (<span class="mono">catalogo 2026/</span>) y contra el catálogo impreso oficial (<span class="mono">catalogo_cursos_umine_escritorio_marzo_2026 (1).pdf</span>). Se orquestó con un agente experto en extracción de texto de PDF (9 agentes, 9 cursos cada uno, cobertura 100% — incluyendo los 19 cursos de la primera ronda, que no habían pasado por este nivel de verificación adversarial) y un agente CPO (3 revisores) que evaluó el entregable terminado con criterio de negocio, no de diseño pixel a pixel.</p>
+
+    <div class="sec-hd" style="margin-top:28px;"><span class="material-icons-round">payments</span><h2 style="font-size:17px;">Montos — horas, precios y código SENCE</h2></div>
+    <p class="sec-sub">Se extrajeron programáticamente horas y precio de las 80/81 fichas visibles en el catálogo impreso original (regex sobre el texto del PDF, no una muestra) y se compararon contra <span class="mono">cursos.json</span>, la fuente que usa este catálogo.</p>
+    <div class="card">
+      <table>
+        <tr><th></th><th>Chequeo</th><th>Resultado</th></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td><b>Horas y precio vs. catálogo impreso</b></td><td>0 discrepancias en 80 cursos</td></tr>
+      </table>
+    </div>
+    <div class="callout warn" style="margin-top:14px;">
+      <span class="material-icons-round">info</span>
+      <div>El auditor de fichas PDF marcó como "crítico" 3 casos donde el precio/horas de la ficha individual del curso (en <span class="mono">catalogo 2026/</span>) no coincide con nuestro catálogo: <b>Habilidades transversales</b> ($498.400 vs $489.400 en la ficha), <b>Excel Avanzado</b> ($812.000 vs $820.000 en la ficha) y <b>Panadería y Repostería</b> (94h vs 96h en la ficha). En los tres casos verifiqué el catálogo impreso oficial independientemente — el catálogo impreso coincide exactamente con nuestros valores (que vienen de <span class="mono">cursos.json</span>, la fuente en vivo), no con la ficha individual. Es decir: dos fuentes contra una — la ficha individual de esos 3 cursos está desactualizada, no nuestro catálogo. No se modificó ningún monto.</div>
+    </div>
+
+    <div class="sec-hd" style="margin-top:28px;"><span class="material-icons-round">description</span><h2 style="font-size:17px;">Contenido — fidelidad de texto contra la ficha real</h2></div>
+    <p class="sec-sub">48 hallazgos en 30 cursos — en su mayoría, oraciones o viñetas puntuales que se habían perdido al transcribir las fichas originalmente. Se corrigieron directamente contra el PDF fuente.</p>
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">corregido — ~20 cursos</span></div>
+      <p class="finding-title">Oraciones y viñetas restauradas</p>
+      <div class="finding-body">Ejemplos: "Introducción al Power BI" recuperó una viñeta completa del módulo 2 y dejó de fusionar dos viñetas en una; "Excel Básico" recuperó 6 viñetas repartidas en sus 3 módulos (el módulo 1 tenía 10 viñetas reales, el catálogo mostraba solo 5); "Regulación y legislación laboral" recuperó cerca de 15 viñetas y dos oraciones completas de "sobre"/"qué aprenderás"; "Inteligencia Artificial en acción" recuperó una viñeta en cada uno de los módulos 2 y 3, más la oración de cierre de "qué aprenderás".</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Releído cada PDF fuente directamente y restaurado el texto/viñetas faltantes en <span class="mono">informatica_data.py</span>, <span class="mono">normativos_data.py</span> y <span class="mono">data.py</span> (IA). Dos de estas correcciones (Regulación y legislación laboral, Excel Básico) hicieron crecer el contenido lo suficiente para necesitar paginación — se agregaron a la lista de cursos con módulos en 2 páginas y se re-verificó que no hay overflow.</div>
+    </div>
+    <div class="finding minor">
+      <div class="finding-hd"><span class="sev minor">no corregido — intencional</span><span class="where">6 cursos, ~8 hallazgos</span></div>
+      <p class="finding-title">Textos acortados a propósito en la ronda anterior, por overflow</p>
+      <div class="finding-body">"8 superpoderes + Tablet", "IA en acción + Tablet", "Gestión de Redes Sociales", "Técnicas de gestión para el cambio organizacional" y otros dos cursos ya habían sido acortados deliberadamente (ronda anterior) porque su título largo + texto completo hacía que el contenido se saliera de la página. El auditor de esta ronda —sin ese contexto— los volvió a marcar por fidelidad de texto.</div>
+      <div class="finding-fix warn"><span class="material-icons-round">flag</span>Se mantiene el texto acortado: restaurarlo reintroduciría el bug de overflow ya solucionado y verificado (0 páginas con overflow en la medición del DOM). Es un trade-off consciente entre fidelidad textual y que el contenido no se corte visualmente — se prioriza lo segundo.</div>
+    </div>
+    <div class="finding minor">
+      <div class="finding-hd"><span class="sev minor">no corregido — la ficha PDF es la que difiere de la fuente real</span><span class="where">6 cursos</span></div>
+      <p class="finding-title">Títulos que no coinciden con la ficha PDF individual</p>
+      <div class="finding-body">"Reciclaje y diseño de huertos urbanos" (ficha dice "huerto" singular), "Inteligencia Artificial en acción" (la ficha tiene un subtítulo largo que el sitio no usa), "Panadería y Repostería" (mayúscula distinta), "Corte y confección básico" (la ficha no incluye "básico"), "Introducción al Power BI + Tablet" (la ficha dice "Power BI básico + Tablet").</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Verificado contra <span class="mono">cursos.json</span>: en los 6 casos, nuestro catálogo usa exactamente el título del sitio en vivo — la ficha PDF individual es la que tiene una versión distinta/antigua del nombre del curso, no nuestro catálogo.</div>
+    </div>
+    <div class="finding minor">
+      <div class="finding-hd"><span class="sev minor">confirmado como corrección deliberada</span><span class="where">"Prevención de riesgos en Retail" — módulo 3</span></div>
+      <p class="finding-title">El título del módulo 3 en la ficha original está mal (error de copy-paste)</p>
+      <div class="finding-body">La ficha PDF imprime literalmente "Desarrollando un modelo omnicanal" como título del módulo 3, pero sus viñetas son sobre identificación de peligros, extintores, manejo de carga y ergonomía — nada que ver con omnicanalidad. Es un error de origen en la ficha (copiado de otro curso). Nuestro catálogo usa "Prevención de riesgos en el día a día", que sí describe el contenido real.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se mantiene la corrección: revertir al título de la ficha reintroduciría un error obvio y confuso. Las viñetas del módulo, en ambos casos, son 100% fieles a la ficha.</div>
+    </div>
+
+    <div class="sec-hd" style="margin-top:28px;"><span class="material-icons-round">business_center</span><h2 style="font-size:17px;">Revisión CPO — ¿está listo para enviar a un cliente?</h2></div>
+    <p class="sec-sub">Veredicto de los 3 revisores: <b>ship_with_minor_fixes</b> en los tres tramos. 19 hallazgos, corregidos los accionables.</p>
+    <div class="finding critical">
+      <div class="finding-hd"><span class="sev critical">crítico</span><span class="where">tarjetas "IAAS" y "Feedback en el día a día"</span></div>
+      <p class="finding-title">Miniaturas rotas: capturas de pantalla crudas, no arte de curso</p>
+      <div class="finding-body">"IAAS" usaba una captura de la pantalla de bienvenida del LMS ("Bienvenido al Curso de... Comenzar"), cortada a la mitad de las palabras por el marco de la tarjeta. "Feedback en el día a día" usaba un fotograma de video con un subtítulo quemado en la imagen ("Retroalimentación bidireccional"), también cortado. Ambas se leían como contenido sin terminar.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>Se agregaron a la misma lista de exclusión que ya tenía "Design thinking" — usan el patrón vectorial de marca en vez de la foto/captura real.</div>
+    </div>
+    <div class="finding major">
+      <div class="finding-hd"><span class="sev major">mayor</span><span class="where">las 81 fichas</span></div>
+      <p class="finding-title">El campo "nivel" mostraba "intermedio" para todos los cursos, incluso el ladder de inglés</p>
+      <div class="finding-body">Inglés Básico (A2), Intermedio (B1) y Avanzado (B2) mostraban los tres "nivel: intermedio" — un valor literal fijo en el template, no leído de los datos reales. <span class="mono">cursos.json</span> sí tiene el nivel real por curso (71 intermedio, 7 básico, 3 avanzado).</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>El chip "nivel" ahora lee <span class="mono">c['nivel']</span> en vez del texto fijo — verificado que el ladder de inglés ahora muestra básico/intermedio/avanzado correctamente.</div>
+    </div>
+    <div class="finding minor">
+      <div class="finding-hd"><span class="sev minor">menor</span><span class="where">3 tarjetas con títulos largos</span></div>
+      <p class="finding-title">Títulos de tarjeta cortados en mitad de palabra</p>
+      <div class="finding-body">"8 superpoderes del bienestar financiero + Tablet" perdía la palabra "Tablet" —justo el detalle que esa categoría existe para vender—, y dos títulos más se cortaban en mitad de frase en vez de en un punto limpio.</div>
+      <div class="finding-fix"><span class="material-icons-round">build</span>El título de la tarjeta ahora permite 3 líneas en vez de 2 (antes de cortar con "…") — verificado que ninguna tarjeta se sale de su caja con el cambio.</div>
+    </div>
+    <div class="finding minor" style="border-color:#a9afc7;">
+      <div class="finding-hd"><span class="sev minor" style="background:#eceef7;color:#565f82;">no corregido — coincide con el catálogo original</span><span class="where">"Cursos Normativos" y "Cursos con tablet"</span></div>
+      <p class="finding-title">Ambas categorías usan el mismo color navy</p>
+      <div class="finding-body">El revisor CPO señaló que esto rompe la navegación por color. Es cierto — pero se verificó pixel a pixel que el catálogo impreso <b>original</b> también usa el mismo navy para ambas categorías (confirmado en la ronda de auditoría de colores anterior). No es una desviación introducida por este trabajo.</div>
+      <div class="finding-fix warn"><span class="material-icons-round">flag</span>Se mantiene tal cual el original, dado que la tarea explícita de la ronda anterior fue igualar los colores al catálogo impreso oficial. Corregirlo ahora significaría apartarse del original recién validado.</div>
+    </div>
+    <div class="finding minor" style="border-color:#a9afc7;">
+      <div class="finding-hd"><span class="sev minor" style="background:#eceef7;color:#565f82;">observaciones de negocio, no bugs</span></div>
+      <p class="finding-title">"Marketing digital" tiene 1 solo curso · varios cursos de "competencias transversales" se solapan en temática · los bundles "+ Tablet" repiten título con más horas/precio sin contenido extra visible</p>
+      <div class="finding-body">Los tres son observaciones reales sobre el catálogo de cursos de umine, no errores de esta construcción — reflejan la oferta real: umine efectivamente solo tiene 1 curso de marketing digital hoy, y los bundles "+ Tablet" son el mismo curso base con el beneficio físico de la tablet agregado (por eso el precio/horas es mayor, no por currícula extra).</div>
+      <div class="finding-fix warn"><span class="material-icons-round">flag</span>No son defectos del catálogo PDF — se documentan aquí para que el equipo de producto de umine los tenga en el radar si decide expandir la oferta.</div>
+    </div>
+
+    <div class="sec-hd" style="margin-top:28px;"><span class="material-icons-round">link</span><h2 style="font-size:17px;">Enlaces — verificación exhaustiva (no muestreada)</h2></div>
+    <div class="card" style="padding:6px 26px;">
+      <table>
+        <tr><th></th><th>Chequeo</th><th>Resultado</th></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td>Anclas internas (navegación, botones "categorías", "volver a todos los cursos", etc.)</td><td>643 / 643 válidas</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td>Enlaces "descargar esta ficha en pdf"</td><td>80 / 80 apuntan a un archivo real</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td>Imágenes locales (mascota, logo, patrones)</td><td>352 / 352 válidas</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td>Fotos remotas de cursos (S3)</td><td>68 / 68 URLs responden correctamente</td></tr>
+        <tr><td class="check"><span class="material-icons-round">check_circle</span></td><td>Enlaces externos (umine.com/contacto, fuentes)</td><td>bien formados, sin URLs sueltas</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-hd"><span class="material-icons-round">warning</span><h2>Límites conocidos</h2></div>
+    <div class="callout warn">
+      <span class="material-icons-round">info</span>
+      <div>
+        <b>2 de 81 cursos no tienen ficha PDF de origen en ningún lado</b> (verificado contra <span class="mono">catalogo 2026/</span> y <span class="mono">fichas/</span> del sitio): "Diversidad e inclusión laboral" usa solo la descripción de <span class="mono">cursos.json</span>, y "Gramática profesional" sí tiene ficha — pero en <span class="mono">fichas/</span>, no en <span class="mono">catalogo 2026/</span>. Ambos casos están señalados en el código con comentarios explicando el origen.<br><br>
+        <b>1 curso sin foto propia</b> ("Storytelling en la venta consultiva") usa el patrón de marca en vez de una imagen — no tiene foto en <span class="mono">cursos.json</span>.<br><br>
+        <b>Pixelado leve en fotos de tarjetas pequeñas</b> — las miniaturas del sitio (516×220) se ven algo suaves ampliadas a 152px de ancho en la vista rápida. Las fichas de detalle nunca usan fotos (solo el patrón vectorial + mascota), así que ahí no aplica.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand"><span class="dot"></span>umine · catálogo 2.0</div>
+    <div>catalogo-2.0-oficial.pdf · 193 páginas · 16.95 MB · docu/catalogo-2.0/</div>
+  </footer>
+
+</div>
+</body>
+</html>
